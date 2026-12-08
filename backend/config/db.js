@@ -3,17 +3,20 @@ const fs = require("fs");
 const path = require("path");
 
 const poolConfig = {
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
+  host: process.env.MYSQLHOST || process.env.DB_HOST,
+  port: Number(process.env.MYSQLPORT || process.env.DB_PORT || 3306),
+  user: process.env.MYSQLUSER || process.env.DB_USER,
+  password:
+    process.env.MYSQLPASSWORD !== undefined
+      ? process.env.MYSQLPASSWORD
+      : process.env.DB_PASSWORD,
+  database: process.env.MYSQLDATABASE || process.env.DB_NAME,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
 };
 
-if (process.env.DB_SSL === "true") {
+if (process.env.DB_SSL === "true" || process.env.MYSQL_SSL === "true") {
   poolConfig.ssl = { rejectUnauthorized: false };
 }
 

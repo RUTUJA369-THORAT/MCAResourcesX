@@ -178,6 +178,7 @@
         .material-actions button {
             flex: 1;
             text-align: center;
+            text-decoration: none;
             padding: 10px 8px;
             border-radius: 7px;
             font-size: 13px;
@@ -299,6 +300,7 @@
                 <select id="typeFilter">
                     <option value="">All Types</option>
                     <option value="notes">Notes</option>
+                    <option value="question paper">Question Paper</option>
                     <option value="practical">Practical</option>
                     <option value="revision">Revision</option>
                 </select>
@@ -561,10 +563,8 @@
 <script src="assets/app.js"></script>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
     const grid = document.getElementById("materialsGrid");
-    const cards = Array.from(grid.querySelectorAll(".material-card"));
-
     const search = document.getElementById("resourceSearch");
     const semester = document.getElementById("semesterFilter");
     const category = document.getElementById("categoryFilter");
@@ -572,12 +572,106 @@ document.addEventListener("DOMContentLoaded", function () {
     const count = document.getElementById("resultCount");
     const noResults = document.getElementById("noResults");
 
+    let cards = Array.from(grid.querySelectorAll(".material-card"));
+
+    function inferFilterCategory(item) {
+        const text = `${item.title} ${item.description || ""}`.toLowerCase();
+        if (/(python|dsa|data structure|web|java|coding|programming)/.test(text)) {
+            return "programming";
+        }
+        if (/(adbms|dbms|database|sql)/.test(text)) {
+            return "database";
+        }
+        if (/(sepm|software)/.test(text)) {
+            return "software";
+        }
+        if (/(cloud|cyber|network)/.test(text)) {
+            return "networking";
+        }
+        return "general";
+    }
+
+    function inferShortIcon(item) {
+        const t = item.title.toLowerCase();
+        if (t.includes("python")) return "PY";
+        if (t.includes("adbms") || t.includes("sql") || t.includes("database")) return "DB";
+        if (t.includes("dsa") || t.includes("data structure")) return "DS";
+        if (t.includes("sepm") || t.includes("software")) return "SE";
+        if (t.includes("cyber")) return "CS";
+        if (t.includes("cloud")) return "CC";
+        if (t.includes("web")) return "WD";
+        if (t.includes("business") || t.startsWith("bs ")) return "BS";
+        return item.category === "Question Paper" ? "QP" : "PDF";
+    }
+
+    function parseSemesterNumber(semText) {
+        const match = String(semText || "").match(/Semester\s+(\d+)/i);
+        return match ? match[1] : "";
+    }
+
+    function createResourceCard(item) {
+        const article = document.createElement("article");
+        article.className = "material-card";
+        article.dataset.semester = parseSemesterNumber(item.semester);
+        article.dataset.category = inferFilterCategory(item);
+        article.dataset.type = String(item.category || "notes").toLowerCase();
+        article.dataset.title = item.title || "";
+
+        const top = document.createElement("div");
+        top.className = "material-top";
+
+        const icon = document.createElement("div");
+        icon.className = "file-icon";
+        icon.textContent = inferShortIcon(item);
+
+        const badge = document.createElement("span");
+        badge.className = "material-badge";
+        badge.textContent = item.category || "Study Notes";
+
+        top.append(icon, badge);
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.title;
+
+        const desc = document.createElement("p");
+        desc.textContent = item.description || "Uploaded MCA study resource PDF.";
+
+        const meta = document.createElement("div");
+        meta.className = "material-meta";
+        const semTag = document.createElement("span");
+        semTag.textContent = item.semester || "All Semesters";
+        const catTag = document.createElement("span");
+        catTag.textContent = item.category || "Notes";
+        const fmtTag = document.createElement("span");
+        fmtTag.textContent = "PDF";
+        meta.append(semTag, catTag, fmtTag);
+
+        const actions = document.createElement("div");
+        actions.className = "material-actions";
+
+        const viewLink = document.createElement("a");
+        viewLink.className = "view-btn";
+        viewLink.href = `${window.API_BASE_URL}${item.view_path}`;
+        viewLink.target = "_blank";
+        viewLink.rel = "noopener noreferrer";
+        viewLink.textContent = "View PDF";
+
+        const downloadLink = document.createElement("a");
+        downloadLink.className = "download-btn";
+        downloadLink.href = `${window.API_BASE_URL}${item.download_path}`;
+        downloadLink.textContent = "Download ↓";
+
+        actions.append(viewLink, downloadLink);
+        article.append(top, heading, desc, meta, actions);
+        return article;
+    }
+
     function filterResources() {
         const query = search.value.trim().toLowerCase();
         let visible = 0;
 
         cards.forEach(function (card) {
-            const title = card.dataset.title.toLowerCase();
+            const title = (card.dataset.title || "").toLowerCase();
             const description = card.querySelector("p").textContent.toLowerCase();
 
             const matchesSearch =
@@ -619,16 +713,29 @@ document.addEventListener("DOMContentLoaded", function () {
         filterResources();
     });
 
-    // Read search query from the homepage URL.
     const params = new URLSearchParams(window.location.search);
     search.value = params.get("q") || "";
 
+    try {
+        const response = await fetch(`${window.API_BASE_URL}/api/resources`);
+        if (response.ok) {
+            const data = await response.json();
+            if (Array.isArray(data.resources) && data.resources.length > 0) {
+                grid.replaceChildren();
+                data.resources.forEach(function (item) {
+                    grid.appendChild(createResourceCard(item));
+                });
+                cards = Array.from(grid.querySelectorAll(".material-card"));
+            }
+        }
+    } catch (err) {
+        console.error("Failed to fetch resources from backend:", err);
+    }
+
     filterResources();
 
-    // Demo messages until actual PDF files are connected.
     grid.addEventListener("click", function (event) {
         const button = event.target.closest("button[data-message]");
-
         if (button) {
             alert(button.dataset.message);
         }

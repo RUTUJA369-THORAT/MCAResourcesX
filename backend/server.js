@@ -4,6 +4,7 @@ const cors = require("cors");
 const { testConnection, ensureSchema } = require("./config/db");
 const healthRouter = require("./routes/health");
 const authRouter = require("./routes/auth");
+const resourcesRouter = require("./routes/resources");
 const tasksRouter = require("./routes/tasks");
 const feedbackRouter = require("./routes/feedback");
 const contentRouter = require("./routes/content");
@@ -32,6 +33,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/health", healthRouter);
 app.use("/api/auth", authRouter);
+app.use("/api/resources", resourcesRouter);
 app.use("/api/tasks", tasksRouter);
 app.use("/api/feedback", feedbackRouter);
 app.use("/api", contentRouter);
