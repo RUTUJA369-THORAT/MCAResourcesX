@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile | MCAResourcesX</title>
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .profile-page {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px 50px;
+    }
+
+    .profile-banner {
+      background: linear-gradient(135deg, #172554, #4338ca, #6366f1);
+      color: white;
+      border-radius: 22px;
+      padding: 35px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: white;
+      color: #4338ca;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      font-weight: 800;
+      flex-shrink: 0;
+      border: 4px solid #c7d2fe;
+    }
+
+    .profile-banner h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+    }
+
+    .profile-banner p {
+      margin: 5px 0;
+      color: #e0e7ff;
+    }
+
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .profile-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 8px 25px rgba(15, 23, 42, .05);
+      margin-bottom: 22px;
+    }
+
+    .profile-card h2 {
+      font-size: 20px;
+      color: #172554;
+      margin: 0 0 20px;
+    }
+
+    .profile-stat {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .profile-stat:last-child {
+      border-bottom: none;
+    }
+
+    .profile-stat span {
+      color: #64748b;
+    }
+
+    .profile-stat strong {
+      color: #1e293b;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font: inherit;
+      color: #1e293b;
+      background: #fff;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px #e0e7ff;
+    }
+
+    .form-group textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .profile-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+
+    .profile-btn {
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .save-btn {
+      background: #4338ca;
+      color: white;
+    }
+
+    .save-btn:hover {
+      background: #3730a3;
+    }
+
+    .reset-btn {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .status-message {
+      display: none;
+      padding: 12px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      color: #047857;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .skill-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .skill-tag {
+      background: #eef2ff;
+      color: #4338ca;
+      border-radius: 20px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .profile-note {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 760px) {
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-form {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full,
+      .profile-actions {
+        grid-column: auto;
+      }
+
+      .profile-banner {
+        padding: 25px;
+      }
+
+      .profile-banner h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span>📘</span> MCAResourcesX
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Toggle navigation">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="papers.html">Question Papers</a>
+        <a href="coding.html">Coding</a>
+        <a href="projects.html">Projects</a>
+        <a href="placement.html">Placements</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="profile-page">
+
+    <!-- Profile Header -->
+    <section class="profile-banner">
+      <div class="avatar" id="avatarInitials">S</div>
+
+      <div>
+        <h1 id="displayName">Student Profile</h1>
+        <p id="displayEmail">Add your email address</p>
+        <p id="displayCourse">Master of Computer Applications (MCA)</p>
+      </div>
+    </section>
+
+    <div class="profile-layout">
+
+      <!-- Left Column -->
+      <aside>
+        <section class="profile-card">
+          <h2>👤 Profile Overview</h2>
+
+          <div class="profile-stat">
+            <span>Course</span>
+            <strong id="overviewCourse">MCA</strong>
+          </div>
+
+          <div class="profile-stat">
+            <span>Semester</span>
+            <strong id="overviewSemester">Semester 1</strong>
+          </div>
+
+          <div class="profile-stat">
+            <span>Study Mode</span>
+            <strong id="overviewMode">Regular</strong>
+          </div>
+
+          <div class="profile-stat">
+            <span>Preferred Language</span>
+            <strong id="overviewLanguage">English</strong>
+          </div>
+        </section>
+
+        <section class="profile-card">
+          <h2>💻 My Skills</h2>
+          <p class="profile-note">
+            Add your programming languages and technical skills in the form.
+          </p>
+
+          <div class="skill-tags" id="skillTags">
+            <span class="skill-tag">Add your skills</span>
+          </div>
+        </section>
+
+        <section class="profile-card">
+          <h2>📌 Quick Links</h2>
+          <div class="profile-stat">
+            <a href="dashboard.html">My Dashboard</a>
+            <span>↗</span>
+          </div>
+          <div class="profile-stat">
+            <a href="resources.html">Study Resources</a>
+            <span>↗</span>
+          </div>
+          <div class="profile-stat">
+            <a href="coding.html">Practice Coding</a>
+            <span>↗</span>
+          </div>
+          <div class="profile-stat">
+            <a href="placement.html">Placement Preparation</a>
+            <span>↗</span>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Column -->
+      <section class="profile-card">
+        <h2>✏️ Edit Student Profile</h2>
+
+        <div class="status-message" id="statusMessage" role="status">
+          Profile saved successfully!
+        </div>
+
+        <form id="profileForm" class="profile-form">
+
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName"
+                   placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email"
+                   placeholder="student@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="Enter phone number"
+                   maxlength="15">
+          </div>
+
+          <div class="form-group">
+            <label for="college">College Name</label>
+            <input type="text" id="college" name="college"
+                   placeholder="Enter your college name">
+          </div>
+
+          <div class="form-group">
+            <label for="course">Course</label>
+            <select id="course" name="course">
+              <option value="MCA">Master of Computer Applications (MCA)</option>
+              <option value="BCA">Bachelor of Computer Applications (BCA)</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="semester">Current Semester</label>
+            <select id="semester" name="semester">
+              <option value="Semester 1">Semester 1</option>
+              <option value="Semester 2">Semester 2</option>
+              <option value="Semester 3">Semester 3</option>
+              <option value="Semester 4">Semester 4</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="studyMode">Study Mode</label>
+            <select id="studyMode" name="studyMode">
+              <option value="Regular">Regular</option>
+              <option value="Online">Online</option>
+              <option value="Distance">Distance</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="language">Preferred Language</label>
+            <select id="language" name="language">
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Marathi">Marathi</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="skills">Technical Skills</label>
+            <input type="text" id="skills" name="skills"
+                   placeholder="Python, Java, HTML, CSS, JavaScript">
+            <small class="profile-note">
+              Separate skills with commas.
+            </small>
+          </div>
+
+          <div class="form-group full">
+            <label for="goal">Learning Goal</label>
+            <textarea id="goal" name="goal"
+                      placeholder="Example: Improve Python programming and prepare for placements."></textarea>
+          </div>
+
+          <div class="profile-actions">
+            <button type="submit" class="profile-btn save-btn">
+              Save Profile
+            </button>
+
+            <button type="reset" class="profile-btn reset-btn">
+              Reset Form
+            </button>
+          </div>
+        </form>
+
+        <p class="profile-note" style="margin-top: 20px;">
+          Demo note: Your profile is saved in this browser only.
+          This page does not connect to a server or verify a student account.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>📘 MCAResourcesX</h3>
+        <p>Your learning companion for MCA students.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="resources.html">Resources</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> MCAResourcesX. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+  <script>
+    const form = document.getElementById("profileForm");
+    const statusMessage = document.getElementById("statusMessage");
+
+    const fieldIds = [
+      "fullName",
+      "email",
+      "phone",
+      "college",
+      "course",
+      "semester",
+      "studyMode",
+      "language",
+      "skills",
+      "goal"
+    ];
+
+    function updateProfileDisplay(data) {
+      const name = data.fullName || "Student Profile";
+      const email = data.email || "Add your email address";
+
+      document.getElementById("displayName").textContent = name;
+      document.getElementById("displayEmail").textContent = email;
+      document.getElementById("displayCourse").textContent =
+        data.course === "BCA"
+          ? "Bachelor of Computer Applications (BCA)"
+          : data.course === "Other"
+            ? "Other Course"
+            : "Master of Computer Applications (MCA)";
+
+      const initials = name === "Student Profile"
+        ? "S"
+        : name.trim().split(/\s+/)
+            .slice(0, 2)
+            .map(word => word.charAt(0).toUpperCase())
+            .join("");
+
+      document.getElementById("avatarInitials").textContent = initials;
+
+      document.getElementById("overviewCourse").textContent =
+        data.course || "MCA";
+      document.getElementById("overviewSemester").textContent =
+        data.semester || "Semester 1";
+      document.getElementById("overviewMode").textContent =
+        data.studyMode || "Regular";
+      document.getElementById("overviewLanguage").textContent =
+        data.language || "English";
+
+      const skillsContainer = document.getElementById("skillTags");
+      skillsContainer.replaceChildren();
+
+      const skills = (data.skills || "")
+        .split(",")
+        .map(skill => skill.trim())
+        .filter(Boolean);
+
+      if (skills.length === 0) {
+        const emptyTag = document.createElement("span");
+        emptyTag.className = "skill-tag";
+        emptyTag.textContent = "Add your skills";
+        skillsContainer.appendChild(emptyTag);
+      } else {
+        skills.forEach(skill => {
+          const tag = document.createElement("span");
+          tag.className = "skill-tag";
+          tag.textContent = skill;
+          skillsContainer.appendChild(tag);
+        });
+      }
+    }
+
+    function readForm() {
+      const data = {};
+      fieldIds.forEach(id => {
+        data[id] = document.getElementById(id).value.trim();
+      });
+      return data;
+    }
+
+    function fillForm(data) {
+      data = {
+        ...data,
+        fullName: data.fullName || data.full_name,
+        studyMode: data.studyMode || data.study_mode,
+        language: data.language || data.preferred_language,
+        goal: data.goal || data.learning_goal
+      };
+      fieldIds.forEach(id => {
+        document.getElementById(id).value = data[id] || "";
+      });
+      updateProfileDisplay(data);
+    }
+
+    async function loadProfile() {
+      try {
+        const data = await window.authApp.api("/api/auth/me");
+        fillForm({
+          ...data.user,
+          ...(data.profile || {}),
+          fullName: data.user.full_name,
+          course: data.user.course,
+          email: data.user.email
+        });
+      } catch (error) {
+        updateProfileDisplay({});
+      }
+    }
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const data = readForm();
+
+      try {
+        await window.authApp.api("/api/auth/profile", {
+          method: "PUT",
+          body: JSON.stringify(data)
+        });
+        updateProfileDisplay(data);
+
+        statusMessage.textContent = "Profile saved successfully!";
+        statusMessage.style.display = "block";
+
+        statusMessage.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest"
+        });
+      } catch (error) {
+        statusMessage.textContent =
+          error.message || "Unable to save your profile.";
+        statusMessage.style.display = "block";
+      }
+    });
+
+    form.addEventListener("reset", function() {
+      setTimeout(() => {
+        updateProfileDisplay(readForm());
+        statusMessage.style.display = "none";
+      }, 0);
+    });
+
+    loadProfile();
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>

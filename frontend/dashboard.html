@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | MCAResourcesX</title>
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    body {
+      background: #f8fafc;
+    }
+
+    .dashboard-container {
+      max-width: 1180px;
+      margin: auto;
+      padding: 35px 20px 55px;
+    }
+
+    .dashboard-welcome {
+      padding: 32px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #172554, #4f46e5);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .dashboard-welcome h1 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      margin-bottom: 10px;
+    }
+
+    .dashboard-welcome p {
+      color: #e0e7ff;
+      line-height: 1.7;
+    }
+
+    .dashboard-welcome .welcome-icon {
+      font-size: 4rem;
+    }
+
+    .dashboard-section {
+      margin-top: 38px;
+    }
+
+    .dashboard-section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .dashboard-section-heading h2 {
+      color: #172554;
+      font-size: 1.5rem;
+    }
+
+    .dashboard-section-heading p {
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      padding: 22px;
+      border-radius: 15px;
+    }
+
+    .stat-icon {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+    }
+
+    .stat-card strong {
+      display: block;
+      color: #172554;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .stat-card span {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .dashboard-card {
+      padding: 24px;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px #0f172a0d;
+    }
+
+    .dashboard-card-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      background: #eef2ff;
+      border-radius: 13px;
+      margin-bottom: 17px;
+    }
+
+    .dashboard-card h3 {
+      color: #172554;
+      margin-bottom: 10px;
+    }
+
+    .dashboard-card p {
+      color: #64748b;
+      line-height: 1.7;
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+
+    .dashboard-link {
+      display: inline-block;
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .dashboard-link:hover {
+      text-decoration: underline;
+    }
+
+    .progress-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+    }
+
+    .progress-card,
+    .quick-tips {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 25px;
+    }
+
+    .progress-card h3,
+    .quick-tips h3 {
+      color: #172554;
+      margin-bottom: 18px;
+    }
+
+    .progress-item {
+      margin: 20px 0;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 9px;
+      color: #475569;
+      font-size: 0.92rem;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #4f46e5;
+      border-radius: 20px;
+    }
+
+    .quick-tips ul {
+      padding-left: 20px;
+      color: #64748b;
+    }
+
+    .quick-tips li {
+      margin: 13px 0;
+      line-height: 1.6;
+    }
+
+    .dashboard-notice {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #eef2ff;
+      color: #3730a3;
+      line-height: 1.6;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .progress-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .dashboard-container {
+        padding: 25px 15px 40px;
+      }
+
+      .dashboard-welcome {
+        padding: 25px;
+      }
+
+      .dashboard-grid,
+      .dashboard-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-welcome .welcome-icon {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span>📘</span> MCAResourcesX
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="papers.html">Question Papers</a>
+        <a href="coding.html">Coding</a>
+        <a href="projects.html">Projects</a>
+        <a href="placement.html">Placements</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="dashboard-container">
+
+    <!-- Welcome -->
+    <section class="dashboard-welcome">
+      <div>
+        <h1 id="welcomeTitle">Welcome to Your Dashboard! 👋</h1>
+        <p>
+          Continue learning, practise coding, and prepare
+          for your next academic or career goal.
+        </p>
+      </div>
+      <div class="welcome-icon">🎓</div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="dashboard-stats">
+      <article class="stat-card">
+        <div class="stat-icon">📚</div>
+        <strong>06</strong>
+        <span>Learning Sections</span>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon">💻</div>
+        <strong id="solvedCount">0</strong>
+        <span>Coding Problems Marked Solved</span>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon">📖</div>
+        <strong id="resourceCount">0</strong>
+        <span>Resources Marked Completed</span>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <strong>30 Days</strong>
+        <span>Suggested Placement Plan</span>
+      </article>
+    </section>
+
+    <!-- Learning Sections -->
+    <section class="dashboard-section">
+      <div class="dashboard-section-heading">
+        <div>
+          <h2>Your Learning Space</h2>
+          <p>Choose a section to continue your preparation.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="dashboard-card">
+          <div class="dashboard-card-icon">📘</div>
+          <h3>Study Resources</h3>
+          <p>
+            Explore subject notes, learning material,
+            and useful academic resources.
+          </p>
+          <a href="resources.html" class="dashboard-link">
+            Explore Resources →
+          </a>
+        </article>
+
+        <article class="dashboard-card">
+          <div class="dashboard-card-icon">🗂️</div>
+          <h3>Syllabus</h3>
+          <p>
+            Review semester-wise syllabus topics
+            and plan your study schedule.
+          </p>
+          <a href="syllabus.html" class="dashboard-link">
+            View Syllabus →
+          </a>
+        </article>
+
+        <article class="dashboard-card">
+          <div class="dashboard-card-icon">📝</div>
+          <h3>Question Papers</h3>
+          <p>
+            Browse sample previous-year papers
+            and revise important concepts.
+          </p>
+          <a href="papers.html" class="dashboard-link">
+            View Papers →
+          </a>
+        </article>
+
+        <article class="dashboard-card">
+          <div class="dashboard-card-icon">💻</div>
+          <h3>Coding Practice</h3>
+          <p>
+            Work on programming exercises and
+            strengthen your problem-solving skills.
+          </p>
+          <a href="coding.html" class="dashboard-link">
+            Practise Coding →
+          </a>
+        </article>
+
+        <article class="dashboard-card">
+          <div class="dashboard-card-icon">🚀</div>
+          <h3>Project Ideas</h3>
+          <p>
+            Discover project ideas and plan practical
+            development work for your portfolio.
+          </p>
+          <a href="projects.html" class="dashboard-link">
+            Explore Projects →
+          </a>
+        </article>
+
+        <article class="dashboard-card">
+          <div class="dashboard-card-icon">🎯</div>
+          <h3>Placement Preparation</h3>
+          <p>
+            Practise aptitude, prepare for interviews,
+            and improve your resume.
+          </p>
+          <a href="placement.html" class="dashboard-link">
+            Start Preparing →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Progress and Tips -->
+    <section class="dashboard-section">
+      <div class="dashboard-section-heading">
+        <div>
+          <h2>Learning Progress</h2>
+          <p>Example progress indicators for your dashboard design.</p>
+        </div>
+      </div>
+
+      <div class="progress-layout">
+        <section class="progress-card">
+          <h3>Preparation Overview</h3>
+
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Programming</span>
+              <span>60%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 60%"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Academic Revision</span>
+              <span>75%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 75%"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Aptitude Practice</span>
+              <span>40%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 40%"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Interview Preparation</span>
+              <span>30%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 30%"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-notice">
+            These percentages are sample values for the interface.
+            They are not calculated from actual student activity.
+          </div>
+        </section>
+
+        <aside class="quick-tips">
+          <h3>💡 Study Tips</h3>
+          <ul>
+            <li>Set a daily study goal and follow a consistent routine.</li>
+            <li>Revise one important topic every day.</li>
+            <li>Solve coding problems regularly.</li>
+            <li>Practise explaining your projects clearly.</li>
+            <li>Take mock tests and review your mistakes.</li>
+          </ul>
+          <a href="placement.html" class="dashboard-link">
+            View Placement Guide →
+          </a>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>📘 MCAResourcesX</h3>
+        <p>Your learning companion for MCA students.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="resources.html">Resources</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © <span id="year"></span> MCAResourcesX. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+  <script>
+    // Display a name supplied in the URL, if present.
+    const params = new URLSearchParams(window.location.search);
+    const studentName = params.get("name");
+
+    if (studentName) {
+      document.getElementById("welcomeTitle").textContent =
+        "Welcome, " + studentName + "! 👋";
+    }
+
+    // Read demo progress values saved by other pages, if available.
+    // Missing values default to zero.
+    const solved = Number(localStorage.getItem("mcaSolvedCount") || 0);
+    const completed = Number(localStorage.getItem("mcaResourceCount") || 0);
+
+    document.getElementById("solvedCount").textContent =
+      Number.isFinite(solved) && solved >= 0 ? solved : 0;
+
+    document.getElementById("resourceCount").textContent =
+      Number.isFinite(completed) && completed >= 0 ? completed : 0;
+  </script>
+
+</body>
+</html>

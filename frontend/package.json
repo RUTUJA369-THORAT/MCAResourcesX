@@ -1,0 +1,8 @@
+{
+  "name": "mcaresourcesx-frontend",
+  "version": "1.0.0",
+  "description": "Static frontend for MCAResourcesX",
+  "scripts": {
+    "build": "node build.js"
+  }
+}

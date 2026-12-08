@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Materials | MCAResourcesX</title>
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        .page-hero {
+            background: linear-gradient(120deg, #102a43, #14558c);
+            color: white;
+            padding: 45px 0;
+        }
+
+        .page-hero h1 {
+            font-size: 38px;
+            margin: 10px 0;
+        }
+
+        .page-hero p {
+            color: #d7e7f7;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #d7e7f7;
+        }
+
+        .breadcrumb a {
+            color: #7dd3fc;
+        }
+
+        .materials-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 25px;
+            margin-top: 35px;
+            margin-bottom: 60px;
+        }
+
+        .filter-panel,
+        .material-card,
+        .results-toolbar {
+            background: white;
+            border: 1px solid #dce7f2;
+            border-radius: 13px;
+        }
+
+        .filter-panel {
+            padding: 22px;
+            align-self: start;
+        }
+
+        .filter-panel h2 {
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .filter-group {
+            margin-bottom: 22px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dce7f2;
+            border-radius: 7px;
+            background: white;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #1677ee;
+            color: #1677ee;
+            background: white;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .results-toolbar {
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .results-toolbar p {
+            color: #6b7c93;
+            font-size: 14px;
+        }
+
+        .results-toolbar input {
+            padding: 10px;
+            border: 1px solid #dce7f2;
+            border-radius: 7px;
+            width: 55%;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .material-card {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .material-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+            background: #e8f2ff;
+            color: #1677ee;
+        }
+
+        .material-badge {
+            font-size: 11px;
+            padding: 5px 9px;
+            background: #e1fbf2;
+            color: #087b57;
+            border-radius: 20px;
+        }
+
+        .material-card h3 {
+            font-size: 17px;
+        }
+
+        .material-card p {
+            color: #6b7c93;
+            font-size: 13px;
+        }
+
+        .material-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .material-meta span {
+            font-size: 11px;
+            padding: 5px 8px;
+            border-radius: 5px;
+            background: #f0f4f8;
+        }
+
+        .material-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .material-actions a,
+        .material-actions button {
+            flex: 1;
+            text-align: center;
+            padding: 10px 8px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .view-btn {
+            border: 1px solid #1677ee;
+            color: #1677ee;
+            background: white;
+        }
+
+        .download-btn {
+            border: none;
+            color: white;
+            background: #1677ee;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: white;
+            padding: 40px 20px;
+            border: 1px solid #dce7f2;
+            border-radius: 13px;
+        }
+
+        @media (max-width: 800px) {
+            .materials-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .results-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .results-toolbar input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+        <a href="index.html" class="logo">
+            🎓 MCAResources<span>X</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a class="active" href="resources.html">Resources</a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="papers.html">Question Papers</a>
+            <a href="coding.html">Coding</a>
+            <a href="projects.html">Projects</a>
+            <a href="placement.html">Placement</a>
+            <a href="login.html" class="login-btn">Login</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / Study Materials
+            </div>
+
+            <h1>Study Materials</h1>
+            <p>
+                Find MCA notes, subject materials and revision resources
+                to support your semester preparation.
+            </p>
+        </div>
+    </section>
+
+    <div class="container materials-layout">
+
+        <!-- Filters -->
+        <aside class="filter-panel">
+            <h2>Filter Resources</h2>
+
+            <div class="filter-group">
+                <label for="semesterFilter">Semester</label>
+                <select id="semesterFilter">
+                    <option value="">All Semesters</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="categoryFilter">Category</label>
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="programming">Programming</option>
+                    <option value="database">Database</option>
+                    <option value="software">Software Engineering</option>
+                    <option value="networking">Networking</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="typeFilter">Resource Type</label>
+                <select id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="notes">Notes</option>
+                    <option value="practical">Practical</option>
+                    <option value="revision">Revision</option>
+                </select>
+            </div>
+
+            <button class="reset-btn" id="resetFilters">
+                Reset Filters
+            </button>
+        </aside>
+
+        <!-- Materials -->
+        <section>
+            <div class="results-toolbar">
+                <div>
+                    <h2>Available Resources</h2>
+                    <p id="resultCount">Loading resources...</p>
+                </div>
+
+                <input type="search" id="resourceSearch"
+                       placeholder="Search by subject..."
+                       aria-label="Search study materials">
+            </div>
+
+            <div class="materials-grid" id="materialsGrid">
+
+                <article class="material-card"
+                    data-semester="1"
+                    data-category="programming"
+                    data-type="notes"
+                    data-title="Python Programming Notes">
+
+                    <div class="material-top">
+                        <div class="file-icon">PY</div>
+                        <span class="material-badge">Study Notes</span>
+                    </div>
+
+                    <h3>Python Programming Notes</h3>
+                    <p>Learn Python basics, data types, functions and OOP.</p>
+
+                    <div class="material-meta">
+                        <span>Semester 1</span>
+                        <span>Programming</span>
+                        <span>PDF</span>
+                    </div>
+
+                    <div class="material-actions">
+                        <button class="view-btn" type="button"
+                                data-message="Add your Python notes PDF URL to view this resource.">
+                            View Details
+                        </button>
+                        <button class="download-btn" type="button"
+                                data-message="Add your Python notes PDF URL to enable downloads.">
+                            Download ↓
+                        </button>
+                    </div>
+                </article>
+
+                <article class="material-card"
+                    data-semester="1"
+                    data-category="database"
+                    data-type="notes"
+                    data-title="Advanced Database Management Systems">
+
+                    <div class="material-top">
+                        <div class="file-icon">DB</div>
+                        <span class="material-badge">Study Notes</span>
+                    </div>
+
+                    <h3>Advanced Database Management Systems</h3>
+                    <p>ER diagrams, keys, normalization and SQL concepts.</p>
+
+                    <div class="material-meta">
+                        <span>Semester 1</span>
+                        <span>Database</span>
+                        <span>PDF</span>
+                    </div>
+
+                    <div class="material-actions">
+                        <button class="view-btn" type="button"
+                                data-message="Add your ADBMS notes PDF URL to view this resource.">
+                            View Details
+                        </button>
+                        <button class="download-btn" type="button"
+                                data-message="Add your ADBMS PDF URL to enable downloads.">
+                            Download ↓
+                        </button>
+                    </div>
+                </article>
+
+                <article class="material-card"
+                    data-semester="1"
+                    data-category="software"
+                    data-type="revision"
+                    data-title="Software Engineering Revision">
+
+                    <div class="material-top">
+                        <div class="file-icon">SE</div>
+                        <span class="material-badge">Revision</span>
+                    </div>
+
+                    <h3>Software Engineering Revision</h3>
+                    <p>SDLC models, software testing and project management.</p>
+
+                    <div class="material-meta">
+                        <span>Semester 1</span>
+                        <span>Software Engineering</span>
+                        <span>PDF</span>
+                    </div>
+
+                    <div class="material-actions">
+                        <button class="view-btn" type="button"
+                                data-message="Add your Software Engineering PDF URL to view this resource.">
+                            View Details
+                        </button>
+                        <button class="download-btn" type="button"
+                                data-message="Add your Software Engineering PDF URL to enable downloads.">
+                            Download ↓
+                        </button>
+                    </div>
+                </article>
+
+                <article class="material-card"
+                    data-semester="2"
+                    data-category="programming"
+                    data-type="practical"
+                    data-title="Java Programming Practicals">
+
+                    <div class="material-top">
+                        <div class="file-icon">JV</div>
+                        <span class="material-badge">Practical</span>
+                    </div>
+
+                    <h3>Java Programming Practicals</h3>
+                    <p>Programs covering classes, inheritance and exceptions.</p>
+
+                    <div class="material-meta">
+                        <span>Semester 2</span>
+                        <span>Programming</span>
+                        <span>Code</span>
+                    </div>
+
+                    <div class="material-actions">
+                        <button class="view-btn" type="button"
+                                data-message="Add your Java practical resource URL to view this resource.">
+                            View Details
+                        </button>
+                        <button class="download-btn" type="button"
+                                data-message="Add your Java practical file URL to enable downloads.">
+                            Download ↓
+                        </button>
+                    </div>
+                </article>
+
+                <article class="material-card"
+                    data-semester="2"
+                    data-category="networking"
+                    data-type="notes"
+                    data-title="Computer Networks Notes">
+
+                    <div class="material-top">
+                        <div class="file-icon">CN</div>
+                        <span class="material-badge">Study Notes</span>
+                    </div>
+
+                    <h3>Computer Networks Notes</h3>
+                    <p>OSI model, TCP/IP, protocols and network security basics.</p>
+
+                    <div class="material-meta">
+                        <span>Semester 2</span>
+                        <span>Networking</span>
+                        <span>PDF</span>
+                    </div>
+
+                    <div class="material-actions">
+                        <button class="view-btn" type="button"
+                                data-message="Add your Computer Networks PDF URL to view this resource.">
+                            View Details
+                        </button>
+                        <button class="download-btn" type="button"
+                                data-message="Add your Computer Networks PDF URL to enable downloads.">
+                            Download ↓
+                        </button>
+                    </div>
+                </article>
+
+                <article class="material-card"
+                    data-semester="3"
+                    data-category="database"
+                    data-type="revision"
+                    data-title="SQL Revision Guide">
+
+                    <div class="material-top">
+                        <div class="file-icon">SQL</div>
+                        <span class="material-badge">Revision</span>
+                    </div>
+
+                    <h3>SQL Revision Guide</h3>
+                    <p>Practice queries, joins, subqueries and database operations.</p>
+
+                    <div class="material-meta">
+                        <span>Semester 3</span>
+                        <span>Database</span>
+                        <span>PDF</span>
+                    </div>
+
+                    <div class="material-actions">
+                        <button class="view-btn" type="button"
+                                data-message="Add your SQL revision PDF URL to view this resource.">
+                            View Details
+                        </button>
+                        <button class="download-btn" type="button"
+                                data-message="Add your SQL revision PDF URL to enable downloads.">
+                            Download ↓
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+
+            <p id="noResults" class="empty-state" hidden>
+                <strong>No resources found.</strong><br>
+                Try changing your search or filters.
+            </p>
+        </section>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">
+                🎓 MCAResources<span>X</span>
+            </a>
+            <p>Learn. Practice. Build Your Future.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="syllabus.html">MCA Syllabus</a>
+            <a href="papers.html">Question Papers</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>More</h3>
+            <a href="projects.html">Projects</a>
+            <a href="placement.html">Placement</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © <span id="currentYear"></span> MCAResourcesX. All rights reserved.
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const grid = document.getElementById("materialsGrid");
+    const cards = Array.from(grid.querySelectorAll(".material-card"));
+
+    const search = document.getElementById("resourceSearch");
+    const semester = document.getElementById("semesterFilter");
+    const category = document.getElementById("categoryFilter");
+    const type = document.getElementById("typeFilter");
+    const count = document.getElementById("resultCount");
+    const noResults = document.getElementById("noResults");
+
+    function filterResources() {
+        const query = search.value.trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach(function (card) {
+            const title = card.dataset.title.toLowerCase();
+            const description = card.querySelector("p").textContent.toLowerCase();
+
+            const matchesSearch =
+                title.includes(query) || description.includes(query);
+
+            const matchesSemester =
+                !semester.value || card.dataset.semester === semester.value;
+
+            const matchesCategory =
+                !category.value || card.dataset.category === category.value;
+
+            const matchesType =
+                !type.value || card.dataset.type === type.value;
+
+            const show = matchesSearch &&
+                         matchesSemester &&
+                         matchesCategory &&
+                         matchesType;
+
+            card.hidden = !show;
+
+            if (show) visible++;
+        });
+
+        count.textContent = visible + " resource(s) found";
+        noResults.hidden = visible !== 0;
+    }
+
+    [search, semester, category, type].forEach(function (element) {
+        element.addEventListener("input", filterResources);
+        element.addEventListener("change", filterResources);
+    });
+
+    document.getElementById("resetFilters").addEventListener("click", function () {
+        search.value = "";
+        semester.value = "";
+        category.value = "";
+        type.value = "";
+        filterResources();
+    });
+
+    // Read search query from the homepage URL.
+    const params = new URLSearchParams(window.location.search);
+    search.value = params.get("q") || "";
+
+    filterResources();
+
+    // Demo messages until actual PDF files are connected.
+    grid.addEventListener("click", function (event) {
+        const button = event.target.closest("button[data-message]");
+
+        if (button) {
+            alert(button.dataset.message);
+        }
+    });
+});
+</script>
+
+</body>
+</html>

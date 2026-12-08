@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Preparation | MCAResourcesX</title>
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .placement-hero {
+      padding: 65px 20px;
+      text-align: center;
+      color: white;
+      background: linear-gradient(135deg, #172554, #4f46e5);
+      border-radius: 0 0 28px 28px;
+    }
+
+    .placement-hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 14px;
+    }
+
+    .placement-hero p {
+      max-width: 650px;
+      margin: 0 auto 24px;
+      line-height: 1.7;
+      color: #e0e7ff;
+    }
+
+    .placement-search {
+      max-width: 570px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .placement-search input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    .placement-search button,
+    .resource-btn {
+      padding: 12px 18px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .placement-search button {
+      background: #818cf8;
+      color: #111827;
+    }
+
+    .placement-container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 45px 20px;
+    }
+
+    .placement-heading {
+      margin-bottom: 25px;
+    }
+
+    .placement-heading h2 {
+      margin-bottom: 8px;
+      color: #172554;
+    }
+
+    .placement-heading p {
+      color: #64748b;
+    }
+
+    .placement-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: -28px;
+      position: relative;
+    }
+
+    .placement-stat {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 6px 18px #0f172a0a;
+    }
+
+    .placement-stat strong {
+      display: block;
+      font-size: 1.6rem;
+      color: #4f46e5;
+      margin-bottom: 5px;
+    }
+
+    .placement-stat span {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    .placement-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .filter-btn {
+      border: 1px solid #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 25px;
+      background: white;
+      cursor: pointer;
+      color: #334155;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: white;
+    }
+
+    .placement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .placement-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      background: white;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .placement-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px #0f172a12;
+    }
+
+    .placement-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #eef2ff;
+      font-size: 1.7rem;
+      margin-bottom: 18px;
+    }
+
+    .placement-card h3 {
+      margin-bottom: 10px;
+      color: #172554;
+    }
+
+    .placement-card p {
+      color: #64748b;
+      line-height: 1.6;
+      min-height: 70px;
+    }
+
+    .placement-tag {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      background: #eef2ff;
+      color: #4338ca;
+    }
+
+    .resource-btn {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .resource-btn:hover {
+      background: #3730a3;
+    }
+
+    .prep-plan {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 28px;
+      margin-top: 45px;
+      border-radius: 18px;
+    }
+
+    .prep-plan h2 {
+      margin-bottom: 20px;
+      color: #172554;
+    }
+
+    .prep-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .prep-step {
+      padding: 18px;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .prep-step strong {
+      display: block;
+      color: #4f46e5;
+      margin-bottom: 8px;
+    }
+
+    .prep-step p {
+      color: #64748b;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .placement-detail {
+      display: none;
+      margin-top: 25px;
+      padding: 25px;
+      border: 1px solid #c7d2fe;
+      border-radius: 14px;
+      background: #eef2ff;
+    }
+
+    .placement-detail h3 {
+      margin-bottom: 12px;
+      color: #312e81;
+    }
+
+    .placement-detail p,
+    .placement-detail li {
+      line-height: 1.7;
+      color: #334155;
+    }
+
+    .placement-detail ul {
+      padding-left: 22px;
+      margin: 12px 0;
+    }
+
+    .no-results {
+      display: none;
+      padding: 25px;
+      text-align: center;
+      color: #64748b;
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 850px) {
+      .placement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .prep-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 550px) {
+      .placement-grid,
+      .placement-stats,
+      .prep-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .placement-search {
+        flex-direction: column;
+      }
+
+      .placement-search button {
+        padding: 13px;
+      }
+
+      .placement-stat {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span>📘</span> MCAResourcesX
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="papers.html">Question Papers</a>
+        <a href="coding.html">Coding</a>
+        <a href="projects.html">Projects</a>
+        <a href="placement.html" class="active">Placements</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="placement-hero">
+    <h1>Prepare Today. Get Placed Tomorrow. 🚀</h1>
+    <p>
+      Improve your aptitude, coding, technical interview skills,
+      communication, and resume preparation with MCAResourcesX.
+    </p>
+
+    <form class="placement-search" id="placementSearchForm">
+      <input
+        type="search"
+        id="placementSearch"
+        placeholder="Search aptitude, interview, resume..."
+        aria-label="Search placement resources">
+      <button type="submit">Search</button>
+    </form>
+  </section>
+
+  <!-- Statistics -->
+  <section class="placement-container">
+    <div class="placement-stats">
+      <div class="placement-stat">
+        <strong>06</strong>
+        <span>Preparation Areas</span>
+      </div>
+      <div class="placement-stat">
+        <strong>30 Days</strong>
+        <span>Suggested Study Plan</span>
+      </div>
+      <div class="placement-stat">
+        <strong>Daily</strong>
+        <span>Practice and Revision</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Placement Resources -->
+  <main class="placement-container">
+    <div class="placement-heading">
+      <h2>Placement Preparation Resources</h2>
+      <p>Choose an area and start preparing for your placement interviews.</p>
+    </div>
+
+    <div class="placement-filters">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="aptitude">Aptitude</button>
+      <button class="filter-btn" data-category="technical">Technical</button>
+      <button class="filter-btn" data-category="hr">HR Interview</button>
+      <button class="filter-btn" data-category="career">Career</button>
+    </div>
+
+    <div class="placement-grid" id="placementGrid">
+
+      <article class="placement-card"
+        data-category="aptitude"
+        data-search="quantitative aptitude mathematics percentages profit loss time work reasoning">
+        <div class="placement-icon">🧮</div>
+        <span class="placement-tag">Aptitude</span>
+        <h3>Quantitative Aptitude</h3>
+        <p>
+          Practise percentages, ratios, averages, profit and loss,
+          time and work, and numerical reasoning.
+        </p>
+        <button class="resource-btn" data-topic="aptitude">
+          Start Preparation
+        </button>
+      </article>
+
+      <article class="placement-card"
+        data-category="aptitude"
+        data-search="logical reasoning puzzles series coding decoding analytical reasoning">
+        <div class="placement-icon">🧠</div>
+        <span class="placement-tag">Aptitude</span>
+        <h3>Logical Reasoning</h3>
+        <p>
+          Improve problem-solving skills through puzzles, number series,
+          coding-decoding, and analytical reasoning.
+        </p>
+        <button class="resource-btn" data-topic="reasoning">
+          Start Preparation
+        </button>
+      </article>
+
+      <article class="placement-card"
+        data-category="technical"
+        data-search="technical interview python java c programming oops arrays linked lists">
+        <div class="placement-icon">💻</div>
+        <span class="placement-tag">Technical</span>
+        <h3>Technical Interview</h3>
+        <p>
+          Revise programming fundamentals, OOP concepts, data structures,
+          DBMS, operating systems, and computer networks.
+        </p>
+        <button class="resource-btn" data-topic="technical">
+          View Questions
+        </button>
+      </article>
+
+      <article class="placement-card"
+        data-category="hr"
+        data-search="hr interview tell me about yourself strengths weakness goals teamwork communication">
+        <div class="placement-icon">🎤</div>
+        <span class="placement-tag">HR Interview</span>
+        <h3>HR Interview Questions</h3>
+        <p>
+          Practise self-introduction, strengths and weaknesses,
+          career goals, teamwork, and common HR questions.
+        </p>
+        <button class="resource-btn" data-topic="hr">
+          Practise Questions
+        </button>
+      </article>
+
+      <article class="placement-card"
+        data-category="career"
+        data-search="resume cv ats projects skills education fresher job application">
+        <div class="placement-icon">📄</div>
+        <span class="placement-tag">Career</span>
+        <h3>Resume Preparation</h3>
+        <p>
+          Learn how to create a clear fresher resume with education,
+          technical skills, projects, and achievements.
+        </p>
+        <button class="resource-btn" data-topic="resume">
+          Resume Tips
+        </button>
+      </article>
+
+      <article class="placement-card"
+        data-category="career"
+        data-search="company preparation tcs infosys wipro cognizant interview assessment">
+        <div class="placement-icon">🏢</div>
+        <span class="placement-tag">Career</span>
+        <h3>Company Preparation</h3>
+        <p>
+          Organise your preparation for company assessments,
+          coding rounds, technical interviews, and HR rounds.
+        </p>
+        <button class="resource-btn" data-topic="company">
+          Explore Guide
+        </button>
+      </article>
+
+      <div class="no-results" id="noResults">
+        No resources found. Try another search term or category.
+      </div>
+    </div>
+
+    <!-- Interactive Details Panel -->
+    <section class="placement-detail" id="placementDetail"
+      aria-live="polite">
+      <h3 id="detailTitle">Preparation Guide</h3>
+      <p id="detailIntro"></p>
+      <ul id="detailList"></ul>
+      <p id="detailExtra"></p>
+      <button class="resource-btn" id="closeDetail"
+        style="max-width: 160px;">
+        Close Guide
+      </button>
+    </section>
+
+    <!-- Study Plan -->
+    <section class="prep-plan">
+      <h2>Your 30-Day Placement Preparation Plan</h2>
+
+      <div class="prep-steps">
+        <div class="prep-step">
+          <strong>Week 1: Fundamentals</strong>
+          <p>
+            Revise aptitude basics, programming fundamentals,
+            and important computer science concepts.
+          </p>
+        </div>
+
+        <div class="prep-step">
+          <strong>Week 2: Practice</strong>
+          <p>
+            Solve coding problems, practise reasoning questions,
+            and revise DBMS and OOP concepts.
+          </p>
+        </div>
+
+        <div class="prep-step">
+          <strong>Week 3: Interview</strong>
+          <p>
+            Prepare your resume, practise HR answers,
+            and conduct mock technical interviews.
+          </p>
+        </div>
+
+        <div class="prep-step">
+          <strong>Week 4: Revision</strong>
+          <p>
+            Take mock tests, revise weak topics,
+            and practise explaining your projects.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>📘 MCAResourcesX</h3>
+        <p>Your learning companion for MCA students.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="resources.html">Resources</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © <span id="year"></span> MCAResourcesX. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+  <script>
+    const placementCards =
+      document.querySelectorAll(".placement-card");
+
+    const filterButtons =
+      document.querySelectorAll(".filter-btn");
+
+    const searchInput =
+      document.getElementById("placementSearch");
+
+    const searchForm =
+      document.getElementById("placementSearchForm");
+
+    const noResults =
+      document.getElementById("noResults");
+
+    const detailPanel =
+      document.getElementById("placementDetail");
+
+    let selectedCategory = "all";
+
+    const guides = {
+      aptitude: {
+        title: "Quantitative Aptitude Preparation",
+        intro: "Start with basic formulas and practise questions every day.",
+        points: [
+          "Percentages, ratios, averages, and number systems.",
+          "Profit and loss, simple and compound interest.",
+          "Time and work, speed and distance.",
+          "Solve timed practice sets and review incorrect answers."
+        ],
+        extra: "Suggested practice: 20 questions per day."
+      },
+
+      reasoning: {
+        title: "Logical Reasoning Preparation",
+        intro: "Develop accuracy by solving a variety of reasoning problems.",
+        points: [
+          "Number and alphabet series.",
+          "Coding-decoding and blood relations.",
+          "Direction sense and seating arrangements.",
+          "Puzzles and analytical reasoning."
+        ],
+        extra: "Suggested practice: 15–20 questions per day."
+      },
+
+      technical: {
+        title: "Technical Interview Preparation",
+        intro: "Focus on fundamentals and explain concepts using examples.",
+        points: [
+          "Programming: variables, loops, functions, and arrays.",
+          "OOP: encapsulation, inheritance, polymorphism, and abstraction.",
+          "DBMS: keys, normalization, SQL, and joins.",
+          "Data structures: linked lists, stacks, queues, and searching.",
+          "Prepare to explain your MCA projects and your role in them."
+        ],
+        extra: "Practise writing code and explaining your approach aloud."
+      },
+
+      hr: {
+        title: "HR Interview Practice",
+        intro: "Prepare honest, concise answers using your own experiences.",
+        points: [
+          "Tell me about yourself.",
+          "What are your strengths and areas for improvement?",
+          "Why should we hire you?",
+          "Describe a challenge you faced in a project.",
+          "Where do you see yourself in five years?"
+        ],
+        extra: "Practise speaking clearly rather than memorising answers word for word."
+      },
+
+      resume: {
+        title: "Resume Preparation Guide",
+        intro: "Create a simple, readable resume tailored to the job description.",
+        points: [
+          "Add contact details, education, and relevant technical skills.",
+          "Describe academic projects and the technologies you used.",
+          "Mention internships, certifications, or achievements when applicable.",
+          "Use clear headings and check spelling and formatting.",
+          "Keep every claim accurate and be ready to explain it."
+        ],
+        extra: "Avoid adding skills or experience you cannot demonstrate."
+      },
+
+      company: {
+        title: "Company Preparation Guide",
+        intro: "Research each employer and prepare for its current selection process.",
+        points: [
+          "Read the official job description and eligibility requirements.",
+          "Review the company's official careers website.",
+          "Practise aptitude, coding, and technical questions.",
+          "Prepare examples from your academic projects.",
+          "Check the latest test pattern and interview stages from official sources."
+        ],
+        extra: "Selection rounds vary by role, hiring cycle, and employer."
+      }
+    };
+
+    function filterPlacementResources() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      placementCards.forEach(card => {
+        const category = card.dataset.category;
+        const searchableText =
+          (card.innerText + " " + card.dataset.search).toLowerCase();
+
+        const categoryMatches =
+          selectedCategory === "all" ||
+          category === selectedCategory;
+
+        const searchMatches =
+          searchableText.includes(query);
+
+        const visible = categoryMatches && searchMatches;
+
+        card.style.display = visible ? "" : "none";
+
+        if (visible) visibleCount++;
+      });
+
+      noResults.style.display =
+        visibleCount === 0 ? "block" : "none";
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        selectedCategory = button.dataset.category;
+
+        filterButtons.forEach(item => {
+          item.classList.toggle("active", item === button);
+        });
+
+        filterPlacementResources();
+      });
+    });
+
+    searchInput.addEventListener("input", filterPlacementResources);
+
+    searchForm.addEventListener("submit", event => {
+      event.preventDefault();
+      filterPlacementResources();
+      document.getElementById("placementGrid")
+        .scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.querySelectorAll("[data-topic]").forEach(button => {
+      button.addEventListener("click", () => {
+        const guide = guides[button.dataset.topic];
+
+        document.getElementById("detailTitle").textContent =
+          guide.title;
+
+        document.getElementById("detailIntro").textContent =
+          guide.intro;
+
+        document.getElementById("detailList").replaceChildren();
+
+        guide.points.forEach(point => {
+          const item = document.createElement("li");
+          item.textContent = point;
+          document.getElementById("detailList").appendChild(item);
+        });
+
+        document.getElementById("detailExtra").textContent =
+          guide.extra;
+
+        detailPanel.style.display = "block";
+
+        detailPanel.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      });
+    });
+
+    document.getElementById("closeDetail").addEventListener("click", () => {
+      detailPanel.style.display = "none";
+    });
+  </script>
+</body>
+</html>

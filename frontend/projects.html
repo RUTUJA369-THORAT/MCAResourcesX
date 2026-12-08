@@ -1,0 +1,870 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCA Projects | MCAResourcesX</title>
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        .projects-hero {
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+        }
+
+        .projects-hero h1 {
+            color: #172554;
+            font-size: clamp(30px, 5vw, 44px);
+            margin-bottom: 12px;
+        }
+
+        .projects-hero p {
+            max-width: 680px;
+            margin: auto;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .projects-container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px 50px;
+        }
+
+        .project-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+
+        .project-stat {
+            padding: 22px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            background: white;
+        }
+
+        .project-stat p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .project-stat h2 {
+            color: #4f46e5;
+            margin-top: 8px;
+            font-size: 28px;
+        }
+
+        .project-section-title {
+            color: #172554;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .project-filters {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 28px;
+            padding: 22px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            background: #f8fafc;
+        }
+
+        .project-filters input,
+        .project-filters select {
+            width: 100%;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+            transition: 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+        }
+
+        .project-cover {
+            min-height: 145px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e0e7ff, #ede9fe);
+            font-size: 54px;
+        }
+
+        .project-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 22px;
+        }
+
+        .project-labels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .project-label {
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #eef2ff;
+            color: #4338ca;
+            font-size: 12px;
+        }
+
+        .project-label.type {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .project-body h3 {
+            color: #1e293b;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            padding: 5px 8px;
+            background: #f1f5f9;
+            color: #475569;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .project-btn {
+            flex: 1;
+            padding: 11px;
+            border: 1px solid #4f46e5;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .project-btn.secondary {
+            background: white;
+            color: #4f46e5;
+        }
+
+        .projects-empty {
+            display: none;
+            padding: 35px 20px;
+            text-align: center;
+            background: #f8fafc;
+            color: #64748b;
+            border-radius: 12px;
+        }
+
+        .project-info {
+            margin-top: 35px;
+            padding: 22px;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            background: #eff6ff;
+            color: #1e40af;
+            line-height: 1.7;
+        }
+
+        .project-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.65);
+        }
+
+        .project-modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 620px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 28px;
+            border-radius: 16px;
+            background: white;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .modal-header h2 {
+            color: #172554;
+            font-size: 23px;
+        }
+
+        .modal-close {
+            border: none;
+            background: #f1f5f9;
+            padding: 7px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .modal-content p,
+        .modal-content li {
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .modal-content h3 {
+            color: #1e293b;
+            margin: 18px 0 8px;
+        }
+
+        @media (max-width: 750px) {
+            .project-filters {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .project-filters input {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .project-filters {
+                grid-template-columns: 1fr;
+            }
+
+            .project-filters input {
+                grid-column: auto;
+            }
+
+            .project-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span>📘</span> MCAResourcesX
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">☰</button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="resources.html">Resources</a>
+                <a href="syllabus.html">Syllabus</a>
+                <a href="papers.html">Question Papers</a>
+                <a href="coding.html">Coding</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="placement.html">Placement</a>
+                <a href="login.html" class="nav-login">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="projects-hero">
+        <h1>Explore MCA Projects</h1>
+        <p>
+            Discover mini-projects, academic project ideas, and final-year
+            project topics. Learn about project objectives, technologies,
+            and implementation approaches.
+        </p>
+    </section>
+
+    <main class="projects-container">
+
+        <!-- Statistics -->
+        <section class="project-stats">
+            <div class="project-stat">
+                <p>Sample Project Ideas</p>
+                <h2 id="totalProjects">8</h2>
+            </div>
+
+            <div class="project-stat">
+                <p>Project Categories</p>
+                <h2>4</h2>
+            </div>
+
+            <div class="project-stat">
+                <p>Technology Areas</p>
+                <h2>6+</h2>
+            </div>
+        </section>
+
+        <h2 class="project-section-title">Find Your Project</h2>
+
+        <!-- Search and Filters -->
+        <section class="project-filters">
+            <input type="search" id="projectSearch"
+                   placeholder="Search projects or technologies..."
+                   aria-label="Search projects">
+
+            <select id="projectTypeFilter" aria-label="Filter project type">
+                <option value="">All Project Types</option>
+                <option value="Mini Project">Mini Project</option>
+                <option value="Final Year Project">Final Year Project</option>
+            </select>
+
+            <select id="technologyFilter" aria-label="Filter technology">
+                <option value="">All Technologies</option>
+                <option value="Python">Python</option>
+                <option value="Java">Java</option>
+                <option value="PHP">PHP</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="Machine Learning">Machine Learning</option>
+                <option value="MongoDB">MongoDB</option>
+            </select>
+        </section>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+            <h2 class="project-section-title" style="margin:0;">Project Ideas</h2>
+            <span id="projectCount" style="color:#64748b;font-size:14px;">
+                Showing 8 projects
+            </span>
+        </div>
+
+        <!-- Project Cards -->
+        <section class="projects-grid" id="projectsGrid">
+
+            <article class="project-card"
+                     data-type="Final Year Project"
+                     data-tech="JavaScript MongoDB"
+                     data-title="MCAResourcesX Learning Portal">
+                <div class="project-cover">📚</div>
+                <div class="project-body">
+                    <div class="project-labels">
+                        <span class="project-label type">Final Year Project</span>
+                        <span class="project-label">Education</span>
+                    </div>
+                    <h3>MCAResourcesX Learning Portal</h3>
+                    <p>A student platform for accessing study materials, syllabus, question papers, and coding practice.</p>
+                    <div class="tech-list">
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">MongoDB</span>
+                    </div>
+                    <div class="project-actions">
+                        <button class="project-btn secondary"
+                                onclick="showProject(1)">View Details</button>
+                        <button class="project-btn"
+                                onclick="showProject(1)">Explore</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card"
+                     data-type="Final Year Project"
+                     data-tech="Python Machine Learning"
+                     data-title="Student Performance Prediction">
+                <div class="project-cover">📊</div>
+                <div class="project-body">
+                    <div class="project-labels">
+                        <span class="project-label type">Final Year Project</span>
+                        <span class="project-label">AI / ML</span>
+                    </div>
+                    <h3>Student Performance Prediction</h3>
+                    <p>Analyze academic data to estimate student performance and identify learning support needs.</p>
+                    <div class="tech-list">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Machine Learning</span>
+                    </div>
+                    <div class="project-actions">
+                        <button class="project-btn secondary"
+                                onclick="showProject(2)">View Details</button>
+                        <button class="project-btn"
+                                onclick="showProject(2)">Explore</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card"
+                     data-type="Mini Project"
+                     data-tech="PHP MySQL"
+                     data-title="Library Management System">
+                <div class="project-cover">📖</div>
+                <div class="project-body">
+                    <div class="project-labels">
+                        <span class="project-label type">Mini Project</span>
+                        <span class="project-label">Management</span>
+                    </div>
+                    <h3>Library Management System</h3>
+                    <p>Manage books, student records, issue and return transactions, and late-return fines.</p>
+                    <div class="tech-list">
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Bootstrap</span>
+                    </div>
+                    <div class="project-actions">
+                        <button class="project-btn secondary"
+                                onclick="showProject(3)">View Details</button>
+                        <button class="project-btn"
+                                onclick="showProject(3)">Explore</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card"
+                     data-type="Final Year Project"
+                     data-tech="Python Machine Learning"
+                     data-title="Fake News Detection">
+                <div class="project-cover">📰</div>
+                <div class="project-body">
+                    <div class="project-labels">
+                        <span class="project-label type">Final Year Project</span>
+                        <span class="project-label">AI / ML</span>
+                    </div>
+                    <h3>Fake News Detection</h3>
+                    <p>Build a text-classification prototype to analyze news text and estimate its likely category.</p>
+                    <div class="tech-list">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">NLP</span>
+                        <span class="tech-tag">Machine Learning</span>
+                    </div>
+                    <div class="project-actions">
+                        <button class="project-btn secondary"
+                                onclick="showProject(4)">View Details</button>
+                        <button class="project-btn"
+                                onclick="showProject(4)">Explore</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card"
+                     data-type="Mini Project"
+                     data-tech="Java MySQL"
+                     data-title="Student Management System">
+                <div class="project-cover">🎓</div>
+                <div class="project-body">
+                    <div class="project-labels">
+                        <span class="project-label type">Mini Project</span>
+                        <span class="project-label">Education</span>
+                    </div>
+                    <h3>Student Management System</h3>
+                    <p>Maintain student profiles, attendance, course information, and academic records.</p>
+                    <div class="tech-list">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">MySQL</span>
+                    </div>
+                    <div class="project-actions">
+                        <button class="project-btn secondary"
+                                onclick="showProject(5)">View Details</button>
+                        <button class="project-btn"
+                                onclick="showProject(5)">Explore</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card"
+                     data-type="Final Year Project"
+                     data-tech="Python Machine Learning"
+                     data-title="Movie Recommendation System">
+                <div class="project-cover">🎬</div>
+                <div class="project-body">
+                    <div class="project-labels">
+                        <span class="project-label type">Final Year Project</span>
+                        <span class="project-label">Recommendation</span>
+                    </div>
+                    <h3>Movie Recommendation System</h3>
+                    <p>Recommend movies using user ratings, movie features, or similarity between items.</p>
+                    <div class="tech-list">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Machine Learning</span>
+                    </div>
+                    <div class="project-actions">
+                        <button class="project-btn secondary"
+                                onclick="showProject(6)">View Details</button>
+                        <button class="project-btn"
+                                onclick="showProject(6)">Explore</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card"
+                     data-type="Mini Project"
+                     data-tech="JavaScript MongoDB"
+                     data-title="Online Quiz Application">
+                <div class="project-cover">📝</div>
+                <div class="project-body">
+                    <div class="project-labels">
+                        <span class="project-label type">Mini Project</span>
+                        <span class="project-label">Assessment</span>
+                    </div>
+                    <h3>Online Quiz Application</h3>
+                    <p>Create timed quizzes, multiple-choice questions, score calculation, and result summaries.</p>
+                    <div class="tech-list">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                    </div>
+                    <div class="project-actions">
+                        <button class="project-btn secondary"
+                                onclick="showProject(7)">View Details</button>
+                        <button class="project-btn"
+                                onclick="showProject(7)">Explore</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card"
+                     data-type="Final Year Project"
+                     data-tech="Python JavaScript"
+                     data-title="Smart Study Planner">
+                <div class="project-cover">📅</div>
+                <div class="project-body">
+                    <div class="project-labels">
+                        <span class="project-label type">Final Year Project</span>
+                        <span class="project-label">Productivity</span>
+                    </div>
+                    <h3>Smart Study Planner</h3>
+                    <p>Plan study sessions, organize subjects, set deadlines, and monitor task completion.</p>
+                    <div class="tech-list">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Database</span>
+                    </div>
+                    <div class="project-actions">
+                        <button class="project-btn secondary"
+                                onclick="showProject(8)">View Details</button>
+                        <button class="project-btn"
+                                onclick="showProject(8)">Explore</button>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <div class="projects-empty" id="projectsEmpty">
+            <h3>No projects found</h3>
+            <p>Try a different keyword, project type, or technology.</p>
+        </div>
+
+        <div class="project-info">
+            <strong>📌 Project note:</strong>
+            These are example project ideas for learning and academic planning.
+            Add your own project documentation, GitHub repositories, and demo
+            links before making them available to other students.
+        </div>
+
+    </main>
+
+    <!-- Project Details Modal -->
+    <div class="project-modal" id="projectModal"
+         role="dialog" aria-modal="true"
+         aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Project Details</h2>
+                <button class="modal-close" id="modalClose"
+                        aria-label="Close dialog">✕</button>
+            </div>
+
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>📘 MCAResourcesX</h3>
+                <p>Your learning companion for MCA students.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="resources.html">Resources</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> MCAResourcesX. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+    <script>
+        const projectDetails = {
+            1: {
+                title: "MCAResourcesX Learning Portal",
+                objective: "Build a centralized website for MCA students to access learning resources and organize their preparation.",
+                features: [
+                    "Semester-wise syllabus and study materials",
+                    "Previous-year question paper catalog",
+                    "Coding practice and project ideas",
+                    "Student login and saved resources"
+                ],
+                technologies: "HTML, CSS, JavaScript, Node.js, Express, MongoDB",
+                modules: "Authentication, resources, syllabus, question papers, coding, and administration."
+            },
+            2: {
+                title: "Student Performance Prediction",
+                objective: "Explore how attendance, study time, and assessment results relate to student performance.",
+                features: [
+                    "Student data preparation",
+                    "Data visualization",
+                    "Model training and evaluation",
+                    "Prediction results with limitations explained"
+                ],
+                technologies: "Python, Pandas, Scikit-learn, Matplotlib",
+                modules: "Data collection, preprocessing, model training, evaluation, and reporting."
+            },
+            3: {
+                title: "Library Management System",
+                objective: "Digitize library records and simplify book issue and return operations.",
+                features: [
+                    "Book and member management",
+                    "Issue and return tracking",
+                    "Due-date monitoring",
+                    "Late-return fine calculation"
+                ],
+                technologies: "PHP, MySQL, HTML, CSS, Bootstrap",
+                modules: "Admin, books, members, transactions, and reports."
+            },
+            4: {
+                title: "Fake News Detection",
+                objective: "Create a text-classification prototype that analyzes language patterns in news content.",
+                features: [
+                    "Text preprocessing",
+                    "Feature extraction",
+                    "Model training and evaluation",
+                    "Prediction with uncertainty warnings"
+                ],
+                technologies: "Python, NLP, Pandas, Scikit-learn",
+                modules: "Dataset preparation, preprocessing, classification, and evaluation."
+            },
+            5: {
+                title: "Student Management System",
+                objective: "Maintain student details and academic information in a structured database.",
+                features: [
+                    "Add and update student records",
+                    "Search student profiles",
+                    "Manage courses and attendance",
+                    "Generate basic reports"
+                ],
+                technologies: "Java, JDBC, MySQL",
+                modules: "Login, student records, course management, attendance, and reports."
+            },
+            6: {
+                title: "Movie Recommendation System",
+                objective: "Recommend movies using ratings or similarity between movie characteristics.",
+                features: [
+                    "Movie catalog",
+                    "User rating input",
+                    "Similarity-based recommendations",
+                    "Recommendation evaluation"
+                ],
+                technologies: "Python, Pandas, Scikit-learn",
+                modules: "Dataset, recommendation algorithm, user interface, and evaluation."
+            },
+            7: {
+                title: "Online Quiz Application",
+                objective: "Create an application for taking quizzes and calculating scores automatically.",
+                features: [
+                    "Multiple-choice questions",
+                    "Timer and score calculation",
+                    "Quiz result summary",
+                    "Question management"
+                ],
+                technologies: "HTML, CSS, JavaScript, Node.js, MongoDB",
+                modules: "Users, quizzes, questions, submissions, and results."
+            },
+            8: {
+                title: "Smart Study Planner",
+                objective: "Help students organize study goals, deadlines, and revision sessions.",
+                features: [
+                    "Create study tasks",
+                    "Set deadlines and priorities",
+                    "Track task completion",
+                    "View a weekly study plan"
+                ],
+                technologies: "Python, JavaScript, HTML, CSS, database",
+                modules: "User profile, subjects, tasks, scheduling, and progress dashboard."
+            }
+        };
+
+        const projectCards = Array.from(
+            document.querySelectorAll(".project-card")
+        );
+
+        const projectSearch = document.getElementById("projectSearch");
+        const projectTypeFilter = document.getElementById("projectTypeFilter");
+        const technologyFilter = document.getElementById("technologyFilter");
+        const projectCount = document.getElementById("projectCount");
+        const projectsEmpty = document.getElementById("projectsEmpty");
+        const projectModal = document.getElementById("projectModal");
+
+        document.getElementById("totalProjects").textContent =
+            projectCards.length;
+
+        function filterProjects() {
+            const keyword = projectSearch.value.trim().toLowerCase();
+            const type = projectTypeFilter.value;
+            const technology = technologyFilter.value.toLowerCase();
+
+            let visibleCount = 0;
+
+            projectCards.forEach(card => {
+                const text = (
+                    card.dataset.title + " " +
+                    card.dataset.tech + " " +
+                    card.textContent
+                ).toLowerCase();
+
+                const matchesKeyword = !keyword || text.includes(keyword);
+                const matchesType = !type || card.dataset.type === type;
+                const matchesTech =
+                    !technology ||
+                    card.dataset.tech.toLowerCase().includes(technology);
+
+                const visible =
+                    matchesKeyword && matchesType && matchesTech;
+
+                card.style.display = visible ? "" : "none";
+
+                if (visible) visibleCount++;
+            });
+
+            projectCount.textContent =
+                `Showing ${visibleCount} of ${projectCards.length} projects`;
+
+            projectsEmpty.style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+        function showProject(id) {
+            const project = projectDetails[id];
+            if (!project) return;
+
+            document.getElementById("modalTitle").textContent = project.title;
+
+            const body = document.getElementById("modalBody");
+            body.replaceChildren();
+
+            function addTextElement(tag, text) {
+                const element = document.createElement(tag);
+                element.textContent = text;
+                body.appendChild(element);
+                return element;
+            }
+
+            addTextElement("h3", "Project Objective");
+            addTextElement("p", project.objective);
+
+            addTextElement("h3", "Key Features");
+
+            const list = document.createElement("ul");
+            project.features.forEach(feature => {
+                const item = document.createElement("li");
+                item.textContent = feature;
+                list.appendChild(item);
+            });
+            body.appendChild(list);
+
+            addTextElement("h3", "Suggested Technologies");
+            addTextElement("p", project.technologies);
+
+            addTextElement("h3", "Main Modules");
+            addTextElement("p", project.modules);
+
+            projectModal.classList.add("show");
+            document.getElementById("modalClose").focus();
+        }
+
+        function closeProjectModal() {
+            projectModal.classList.remove("show");
+        }
+
+        projectSearch.addEventListener("input", filterProjects);
+        projectTypeFilter.addEventListener("change", filterProjects);
+        technologyFilter.addEventListener("change", filterProjects);
+
+        document.getElementById("modalClose")
+            .addEventListener("click", closeProjectModal);
+
+        projectModal.addEventListener("click", event => {
+            if (event.target === projectModal) {
+                closeProjectModal();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closeProjectModal();
+            }
+        });
+
+        filterProjects();
+    </script>
+
+</body>
+</html>

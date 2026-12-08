@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Center | MCAResourcesX</title>
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .help-page {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px 55px;
+    }
+
+    .help-hero {
+      text-align: center;
+      padding: 55px 25px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #172554, #4338ca, #6366f1);
+      color: white;
+      margin-bottom: 35px;
+    }
+
+    .help-hero .eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,.15);
+      padding: 7px 14px;
+      border-radius: 25px;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .help-hero h1 {
+      font-size: clamp(30px, 5vw, 45px);
+      margin: 0 0 14px;
+    }
+
+    .help-hero p {
+      color: #e0e7ff;
+      max-width: 650px;
+      margin: 0 auto 25px;
+      line-height: 1.7;
+    }
+
+    .help-search {
+      display: flex;
+      max-width: 600px;
+      margin: auto;
+      gap: 10px;
+    }
+
+    .help-search input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 16px;
+      border: 0;
+      border-radius: 10px;
+      font: inherit;
+      outline: none;
+    }
+
+    .help-search button {
+      border: 0;
+      border-radius: 10px;
+      padding: 13px 20px;
+      color: #3730a3;
+      background: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin: 40px 0 25px;
+    }
+
+    .section-heading h2 {
+      color: #172554;
+      margin-bottom: 9px;
+    }
+
+    .section-heading p {
+      color: #64748b;
+      margin: 0;
+    }
+
+    .help-categories {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .category-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 23px;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(15,23,42,.08);
+    }
+
+    .category-icon {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      background: #eef2ff;
+      border-radius: 13px;
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .category-card h3 {
+      color: #172554;
+      margin: 0 0 9px;
+      font-size: 18px;
+    }
+
+    .category-card p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .faq-section {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .faq-item {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 18px 20px;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      line-height: 1.5;
+      list-style-position: inside;
+    }
+
+    .faq-item summary:hover {
+      background: #f8fafc;
+    }
+
+    .faq-answer {
+      padding: 0 20px 20px;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .faq-answer a {
+      color: #4338ca;
+      font-weight: 600;
+    }
+
+    .no-results {
+      display: none;
+      color: #64748b;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .support-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+      padding: 30px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 18px;
+    }
+
+    .support-banner h2 {
+      color: #172554;
+      margin: 0 0 8px;
+    }
+
+    .support-banner p {
+      color: #475569;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .support-btn {
+      display: inline-block;
+      padding: 12px 19px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: white;
+      background: #4338ca;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .support-btn:hover {
+      background: #3730a3;
+    }
+
+    .feedback-box {
+      text-align: center;
+      padding: 25px;
+      margin-top: 25px;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+    }
+
+    .feedback-box h3 {
+      color: #172554;
+      margin-top: 0;
+    }
+
+    .feedback-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-buttons button {
+      border: 1px solid #cbd5e1;
+      background: white;
+      padding: 10px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .feedback-buttons button:hover {
+      background: #eef2ff;
+      border-color: #818cf8;
+    }
+
+    .feedback-message {
+      color: #047857;
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 760px) {
+      .help-categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .help-hero {
+        padding: 40px 18px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .help-categories {
+        grid-template-columns: 1fr;
+      }
+
+      .help-search {
+        flex-direction: column;
+      }
+
+      .help-search button {
+        width: 100%;
+      }
+
+      .support-banner {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span>📘</span> MCAResourcesX
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Toggle navigation">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="papers.html">Question Papers</a>
+        <a href="coding.html">Coding</a>
+        <a href="projects.html">Projects</a>
+        <a href="placement.html">Placements</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="help-page">
+
+    <!-- Hero -->
+    <section class="help-hero">
+      <span class="eyebrow">💬 Student Support</span>
+      <h1>How can we help you?</h1>
+      <p>
+        Find answers to common questions and learn how to get the most
+        out of MCAResourcesX.
+      </p>
+
+      <form class="help-search" id="helpSearchForm">
+        <input type="search" id="helpSearch"
+               placeholder="Search questions or topics..."
+               aria-label="Search help topics">
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <!-- Categories -->
+    <section>
+      <div class="section-heading">
+        <h2>Explore Help Topics</h2>
+        <p>Choose a category to find the information you need.</p>
+      </div>
+
+      <div class="help-categories">
+        <a class="category-card" href="resources.html">
+          <div class="category-icon">📚</div>
+          <h3>Study Resources</h3>
+          <p>Find notes, learning materials, syllabus information, and subject resources.</p>
+        </a>
+
+        <a class="category-card" href="papers.html">
+          <div class="category-icon">📝</div>
+          <h3>Question Papers</h3>
+          <p>Explore previous exam papers and use them for exam preparation.</p>
+        </a>
+
+        <a class="category-card" href="coding.html">
+          <div class="category-icon">💻</div>
+          <h3>Coding Practice</h3>
+          <p>Practice programming problems and review sample solutions.</p>
+        </a>
+
+        <a class="category-card" href="projects.html">
+          <div class="category-icon">💡</div>
+          <h3>Project Ideas</h3>
+          <p>Explore project concepts, technologies, and suggested features.</p>
+        </a>
+
+        <a class="category-card" href="placement.html">
+          <div class="category-icon">🎯</div>
+          <h3>Placement Preparation</h3>
+          <p>Prepare for aptitude tests, technical interviews, HR rounds, and resumes.</p>
+        </a>
+
+        <a class="category-card" href="profile.html">
+          <div class="category-icon">👤</div>
+          <h3>Student Profile</h3>
+          <p>Update your student information, technical skills, and learning goals.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="faq-section">
+      <div class="section-heading">
+        <h2>Frequently Asked Questions</h2>
+        <p>Search or expand a question to see its answer.</p>
+      </div>
+
+      <div id="faqList">
+
+        <details class="faq-item" data-keywords="register account sign up login">
+          <summary>How do I create an account?</summary>
+          <div class="faq-answer">
+            Visit the <a href="login.html">Login page</a> and use the
+            registration form if it is enabled in your version of the website.
+            The current front-end demo does not create real user accounts.
+          </div>
+        </details>
+
+        <details class="faq-item" data-keywords="notes resources study material">
+          <summary>Where can I find MCA study materials?</summary>
+          <div class="faq-answer">
+            Open the <a href="resources.html">Resources page</a> to browse
+            study materials. Use the available search and filters to find
+            relevant topics.
+          </div>
+        </details>
+
+        <details class="faq-item" data-keywords="syllabus subjects semester curriculum">
+          <summary>How can I check my semester syllabus?</summary>
+          <div class="faq-answer">
+            Visit the <a href="syllabus.html">Syllabus page</a> and select
+            the semester you want to explore. Verify syllabus details against
+            your university's official curriculum.
+          </div>
+        </details>
+
+        <details class="faq-item" data-keywords="old previous exam question papers">
+          <summary>Can I practice previous question papers?</summary>
+          <div class="faq-answer">
+            Yes, use the <a href="papers.html">Question Papers page</a> to
+            browse the available sample papers. Actual downloadable papers
+            must be added by the website administrator.
+          </div>
+        </details>
+
+        <details class="faq-item" data-keywords="coding python java c c++ programs">
+          <summary>Does the coding section execute programs?</summary>
+          <div class="faq-answer">
+            The current demo provides sample coding questions and code
+            examples. It does not execute programs. A real coding compiler
+            would require a separate secure execution service.
+          </div>
+        </details>
+
+        <details class="faq-item" data-keywords="project source code download ideas">
+          <summary>Can I download complete project source code?</summary>
+          <div class="faq-answer">
+            The project ideas page contains sample project descriptions.
+            Downloadable source code is available only if the administrator
+            adds and links the relevant files.
+          </div>
+        </details>
+
+        <details class="faq-item" data-keywords="placement interview aptitude resume job">
+          <summary>How can I prepare for placements?</summary>
+          <div class="faq-answer">
+            Open the <a href="placement.html">Placement Preparation page</a>
+            to explore aptitude, reasoning, technical interview, HR interview,
+            and resume preparation topics.
+          </div>
+        </details>
+
+        <details class="faq-item" data-keywords="profile save edit details">
+          <summary>How do I update my student profile?</summary>
+          <div class="faq-answer">
+            Go to your <a href="profile.html">Profile page</a>, update your
+            details, and click Save Profile. In this demo, the information
+            is saved only in the current browser.
+          </div>
+        </details>
+
+        <details class="faq-item" data-keywords="admin resource upload add delete">
+          <summary>Can an administrator upload study materials?</summary>
+          <div class="faq-answer">
+            The demo admin panel lets you save resource titles and links in
+            browser storage. It does not upload files to a server. Real uploads
+            require a backend and secure administrator permissions.
+          </div>
+        </details>
+
+        <details class="faq-item" data-keywords="data saved lost browser local storage">
+          <summary>Why is my saved information missing?</summary>
+          <div class="faq-answer">
+            Demo information is stored in your browser. Clearing site data,
+            switching browsers, or using another device may make that data
+            unavailable. A production website should store data securely
+            on a server.
+          </div>
+        </details>
+
+        <details class="faq-item" data-keywords="free fees payment charges">
+          <summary>Is MCAResourcesX free to use?</summary>
+          <div class="faq-answer">
+            This website demo has no payment feature. Any future pricing or
+            access conditions should be clearly stated by the platform owner.
+          </div>
+        </details>
+
+        <details class="faq-item" data-keywords="contact problem support feedback">
+          <summary>How can I report a problem?</summary>
+          <div class="faq-answer">
+            Visit the <a href="contact.html">Contact page</a> to find the
+            contact form. In the current demo, the form does not send messages
+            to an administrator unless a backend or form service is connected.
+          </div>
+        </details>
+
+      </div>
+
+      <p id="noResults" class="no-results">
+        No matching questions found. Try another search term.
+      </p>
+    </section>
+
+    <!-- Support Banner -->
+    <section class="support-banner">
+      <div>
+        <h2>Still need help?</h2>
+        <p>
+          Visit our contact page to explore the available support options.
+        </p>
+      </div>
+
+      <a href="contact.html" class="support-btn">Contact Us →</a>
+    </section>
+
+    <!-- Feedback -->
+    <section class="feedback-box">
+      <h3>Was this help page useful?</h3>
+      <p style="color:#64748b;">
+        Your feedback helps us improve the student experience.
+      </p>
+
+      <div class="feedback-buttons">
+        <button type="button" data-feedback="yes">👍 Yes, helpful</button>
+        <button type="button" data-feedback="no">👎 Needs improvement</button>
+      </div>
+
+      <p id="feedbackMessage" class="feedback-message"
+         role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>📘 MCAResourcesX</h3>
+        <p>Your learning companion for MCA students.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="resources.html">Resources</a>
+        <a href="help.html">Help Center</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> MCAResourcesX. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+  <script>
+    const searchInput = document.getElementById("helpSearch");
+    const searchForm = document.getElementById("helpSearchForm");
+    const faqItems = Array.from(
+      document.querySelectorAll("#faqList .faq-item")
+    );
+    const noResults = document.getElementById("noResults");
+
+    function searchFAQs() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      faqItems.forEach(item => {
+        const searchableText = (
+          item.textContent + " " + (item.dataset.keywords || "")
+        ).toLowerCase();
+
+        const matches = searchableText.includes(query);
+        item.style.display = matches ? "block" : "none";
+
+        if (matches) visibleCount++;
+      });
+
+      noResults.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", searchFAQs);
+
+    searchForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+      searchFAQs();
+
+      document.getElementById("faqList").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+
+    document.querySelectorAll("[data-feedback]").forEach(button => {
+      button.addEventListener("click", function() {
+        const message = this.dataset.feedback === "yes"
+          ? "Thank you! We're glad this page was helpful."
+          : "Thank you for your feedback. We will use it to improve the help content.";
+
+        document.getElementById("feedbackMessage").textContent = message;
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>

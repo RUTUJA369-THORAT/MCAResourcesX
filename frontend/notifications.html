@@ -1,0 +1,870 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications | MCAResourcesX</title>
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .notifications-page {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px 50px;
+    }
+
+    .notifications-hero {
+      background: linear-gradient(135deg, #172554, #4338ca, #6366f1);
+      padding: 32px;
+      border-radius: 22px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .notifications-hero h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+    }
+
+    .notifications-hero p {
+      color: #e0e7ff;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .notification-count {
+      min-width: 90px;
+      min-height: 90px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .notification-count strong {
+      font-size: 30px;
+    }
+
+    .notification-count span {
+      font-size: 12px;
+      color: #e0e7ff;
+    }
+
+    .demo-notice {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .notification-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      padding: 20px;
+      border: 1px solid #e5e7eb;
+      background: white;
+      border-radius: 15px;
+    }
+
+    .stat-card p {
+      margin: 0 0 9px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .stat-card strong {
+      font-size: 27px;
+      color: #172554;
+    }
+
+    .notification-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .notification-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(15,23,42,.04);
+    }
+
+    .notification-card h2 {
+      color: #172554;
+      font-size: 19px;
+      margin: 0 0 18px;
+    }
+
+    .filter-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .filter-button {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #334155;
+      font: inherit;
+    }
+
+    .filter-button.active {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #3730a3;
+      font-weight: 700;
+    }
+
+    .filter-number {
+      background: #e2e8f0;
+      border-radius: 20px;
+      padding: 3px 8px;
+      font-size: 12px;
+    }
+
+    .notification-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .notification-toolbar h2 {
+      margin: 0;
+    }
+
+    .notification-toolbar button,
+    .notification-actions button,
+    .notification-actions a {
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .mark-all-btn {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .notification-search {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font: inherit;
+      margin-bottom: 18px;
+    }
+
+    .notification-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .notification-item {
+      display: flex;
+      gap: 15px;
+      padding: 19px;
+      border: 1px solid #e2e8f0;
+      border-radius: 13px;
+      background: white;
+      position: relative;
+    }
+
+    .notification-item.unread {
+      background: #f8faff;
+      border-color: #c7d2fe;
+    }
+
+    .notification-icon {
+      flex: 0 0 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #eef2ff;
+      font-size: 22px;
+    }
+
+    .notification-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .notification-title-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+
+    .notification-title-row h3 {
+      font-size: 16px;
+      margin: 0;
+      color: #1e293b;
+      overflow-wrap: anywhere;
+    }
+
+    .unread-dot {
+      width: 8px;
+      height: 8px;
+      background: #4f46e5;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .notification-content p {
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.7;
+      margin: 0 0 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .notification-meta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      color: #64748b;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .type-badge {
+      padding: 4px 9px;
+      border-radius: 20px;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    .notification-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .read-btn {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .delete-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .notification-actions a {
+      background: #4338ca;
+      color: white;
+    }
+
+    .empty-state {
+      padding: 35px 20px;
+      text-align: center;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    .empty-state span {
+      font-size: 36px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .settings-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .settings-row:last-child {
+      border-bottom: none;
+    }
+
+    .settings-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: #4338ca;
+    }
+
+    .small-note {
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 800px) {
+      .notification-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .notification-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .notifications-hero {
+        padding: 25px;
+      }
+
+      .notifications-hero h1 {
+        font-size: 27px;
+      }
+
+      .notification-item {
+        padding: 14px;
+        gap: 11px;
+      }
+
+      .notification-icon {
+        flex-basis: 38px;
+        height: 38px;
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span>📘</span> MCAResourcesX
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Toggle navigation">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="papers.html">Question Papers</a>
+        <a href="coding.html">Coding</a>
+        <a href="projects.html">Projects</a>
+        <a href="placement.html">Placements</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="notifications-page">
+
+    <!-- Header -->
+    <section class="notifications-hero">
+      <div>
+        <h1>🔔 Notifications Center</h1>
+        <p>
+          Keep track of study updates, exam reminders, assignments,
+          and announcements in one place.
+        </p>
+      </div>
+
+      <div class="notification-count">
+        <strong id="unreadCount">0</strong>
+        <span>Unread</span>
+      </div>
+    </section>
+
+    <div class="demo-notice">
+      <strong>Demo mode:</strong> Notifications are sample content stored
+      in your browser. This page does not send push notifications, emails,
+      or live alerts from your college.
+    </div>
+
+    <!-- Statistics -->
+    <section class="notification-stats">
+      <div class="stat-card">
+        <p>📬 Total Notifications</p>
+        <strong id="totalCount">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <p>🔵 Unread Notifications</p>
+        <strong id="unreadStat">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <p>✅ Read Notifications</p>
+        <strong id="readCount">0</strong>
+      </div>
+    </section>
+
+    <div class="notification-layout">
+
+      <!-- Sidebar -->
+      <aside>
+        <section class="notification-card">
+          <h2>Notification Categories</h2>
+
+          <div class="filter-list">
+            <button class="filter-button active" data-filter="all">
+              <span>📥 All Notifications</span>
+              <span class="filter-number" id="allFilterCount">0</span>
+            </button>
+
+            <button class="filter-button" data-filter="unread">
+              <span>🔵 Unread</span>
+              <span class="filter-number" id="unreadFilterCount">0</span>
+            </button>
+
+            <button class="filter-button" data-filter="announcement">
+              <span>📢 Announcements</span>
+              <span class="filter-number" id="announcementFilterCount">0</span>
+            </button>
+
+            <button class="filter-button" data-filter="exam">
+              <span>📝 Exam Updates</span>
+              <span class="filter-number" id="examFilterCount">0</span>
+            </button>
+
+            <button class="filter-button" data-filter="assignment">
+              <span>📅 Assignments</span>
+              <span class="filter-number" id="assignmentFilterCount">0</span>
+            </button>
+
+            <button class="filter-button" data-filter="resource">
+              <span>📚 New Resources</span>
+              <span class="filter-number" id="resourceFilterCount">0</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="notification-card">
+          <h2>⚙️ Preferences</h2>
+
+          <label class="settings-row">
+            <span>Show exam reminders</span>
+            <input type="checkbox" id="showExams" checked>
+          </label>
+
+          <label class="settings-row">
+            <span>Show assignments</span>
+            <input type="checkbox" id="showAssignments" checked>
+          </label>
+
+          <label class="settings-row">
+            <span>Show announcements</span>
+            <input type="checkbox" id="showAnnouncements" checked>
+          </label>
+
+          <label class="settings-row">
+            <span>Show resource updates</span>
+            <input type="checkbox" id="showResources" checked>
+          </label>
+
+          <p class="small-note">
+            These settings filter notifications on this page.
+            They do not control emails or device notifications.
+          </p>
+        </section>
+      </aside>
+
+      <!-- Notification list -->
+      <section class="notification-card">
+        <div class="notification-toolbar">
+          <h2>Recent Updates</h2>
+          <button type="button" class="mark-all-btn" id="markAllRead">
+            Mark all as read
+          </button>
+        </div>
+
+        <input type="search" id="notificationSearch"
+               class="notification-search"
+               placeholder="Search notifications..."
+               aria-label="Search notifications">
+
+        <div class="notification-list" id="notificationList"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>📘 MCAResourcesX</h3>
+        <p>Your learning companion for MCA students.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="help.html">Help Center</a>
+        <a href="resources.html">Resources</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> MCAResourcesX. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+  <script>
+    const STORAGE_KEY = "mcaStudentNotifications";
+    const PREFERENCES_KEY = "mcaNotificationPreferences";
+
+    const initialNotifications = [
+      {
+        id: "demo-1",
+        type: "announcement",
+        icon: "📢",
+        title: "Welcome to MCAResourcesX",
+        message: "Explore study materials, syllabus information, coding practice, and placement preparation resources.",
+        date: new Date().toISOString(),
+        read: false,
+        link: "resources.html"
+      },
+      {
+        id: "demo-2",
+        type: "exam",
+        icon: "📝",
+        title: "Prepare for Your Semester Exams",
+        message: "Review your syllabus and practice available question papers. Confirm actual examination dates with your college.",
+        date: new Date(Date.now() - 86400000).toISOString(),
+        read: false,
+        link: "papers.html"
+      },
+      {
+        id: "demo-3",
+        type: "assignment",
+        icon: "📅",
+        title: "Review Your Assignment Schedule",
+        message: "Keep track of assignment instructions and deadlines provided by your teachers.",
+        date: new Date(Date.now() - 2 * 86400000).toISOString(),
+        read: true,
+        link: "syllabus.html"
+      },
+      {
+        id: "demo-4",
+        type: "resource",
+        icon: "📚",
+        title: "Explore Study Resources",
+        message: "Browse the resource catalog to find materials that support your MCA learning.",
+        date: new Date(Date.now() - 3 * 86400000).toISOString(),
+        read: true,
+        link: "resources.html"
+      },
+      {
+        id: "demo-5",
+        type: "announcement",
+        icon: "🎯",
+        title: "Placement Preparation",
+        message: "Start preparing early with aptitude questions, technical interview topics, and resume guidance.",
+        date: new Date(Date.now() - 4 * 86400000).toISOString(),
+        read: false,
+        link: "placement.html"
+      }
+    ];
+
+    function loadJSON(key, fallback) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return value == null ? fallback : value;
+      } catch {
+        return fallback;
+      }
+    }
+
+    let notifications = loadJSON(STORAGE_KEY, null);
+    if (!Array.isArray(notifications)) {
+      notifications = initialNotifications;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notifications));
+      } catch {}
+    }
+
+    let activeFilter = "all";
+
+    const list = document.getElementById("notificationList");
+    const searchInput = document.getElementById("notificationSearch");
+
+    const preferenceControls = {
+      exam: document.getElementById("showExams"),
+      assignment: document.getElementById("showAssignments"),
+      announcement: document.getElementById("showAnnouncements"),
+      resource: document.getElementById("showResources")
+    };
+
+    const savedPreferences = loadJSON(PREFERENCES_KEY, {});
+    Object.entries(preferenceControls).forEach(([type, control]) => {
+      control.checked = savedPreferences[type] !== false;
+
+      control.addEventListener("change", () => {
+        savePreferences();
+        renderNotifications();
+      });
+    });
+
+    function savePreferences() {
+      const preferences = {};
+
+      Object.entries(preferenceControls).forEach(([type, control]) => {
+        preferences[type] = control.checked;
+      });
+
+      try {
+        localStorage.setItem(PREFERENCES_KEY, JSON.stringify(preferences));
+      } catch {}
+    }
+
+    function persistNotifications() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notifications));
+        return true;
+      } catch {
+        alert("Unable to save notification changes in this browser.");
+        return false;
+      }
+    }
+
+    function createElement(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+
+      if (Number.isNaN(date.getTime())) return "Date unavailable";
+
+      return date.toLocaleString([], {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+    }
+
+    function updateStats() {
+      const unread = notifications.filter(item => !item.read).length;
+      const read = notifications.length - unread;
+
+      document.getElementById("totalCount").textContent = notifications.length;
+      document.getElementById("unreadCount").textContent = unread;
+      document.getElementById("unreadStat").textContent = unread;
+      document.getElementById("readCount").textContent = read;
+
+      document.getElementById("allFilterCount").textContent =
+        notifications.length;
+      document.getElementById("unreadFilterCount").textContent = unread;
+
+      ["announcement", "exam", "assignment", "resource"].forEach(type => {
+        const element = document.getElementById(type + "FilterCount");
+        element.textContent =
+          notifications.filter(item => item.type === type).length;
+      });
+    }
+
+    function renderNotifications() {
+      list.replaceChildren();
+      updateStats();
+
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = notifications
+        .filter(item => {
+          if (activeFilter === "unread" && item.read) return false;
+          if (
+            activeFilter !== "all" &&
+            activeFilter !== "unread" &&
+            item.type !== activeFilter
+          ) return false;
+
+          if (
+            preferenceControls[item.type] &&
+            !preferenceControls[item.type].checked
+          ) return false;
+
+          const searchable = [
+            item.title,
+            item.message,
+            item.type
+          ].join(" ").toLowerCase();
+
+          return searchable.includes(query);
+        })
+        .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      if (filtered.length === 0) {
+        const empty = createElement("div", "empty-state");
+        empty.appendChild(createElement("span", "", "🔎"));
+        empty.appendChild(createElement("strong", "", "No notifications found"));
+        empty.appendChild(createElement(
+          "p", "", "Try another search or change your notification filters."
+        ));
+        list.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = createElement(
+          "article",
+          "notification-item" + (item.read ? "" : " unread")
+        );
+
+        card.appendChild(createElement("div", "notification-icon", item.icon || "🔔"));
+
+        const content = createElement("div", "notification-content");
+        const titleRow = createElement("div", "notification-title-row");
+
+        titleRow.appendChild(createElement("h3", "", item.title));
+
+        if (!item.read) {
+          titleRow.appendChild(createElement("span", "unread-dot"));
+        }
+
+        content.appendChild(titleRow);
+        content.appendChild(createElement("p", "", item.message));
+
+        const meta = createElement("div", "notification-meta");
+        meta.appendChild(createElement("span", "type-badge",
+          item.type.charAt(0).toUpperCase() + item.type.slice(1)
+        ));
+        meta.appendChild(createElement("span", "", formatDate(item.date)));
+        content.appendChild(meta);
+
+        const actions = createElement("div", "notification-actions");
+
+        if (!item.read) {
+          const readButton = createElement(
+            "button", "read-btn", "Mark as read"
+          );
+          readButton.type = "button";
+          readButton.addEventListener("click", () => {
+            const oldNotifications = notifications.map(n => ({ ...n }));
+            notifications = notifications.map(n =>
+              n.id === item.id ? { ...n, read: true } : n
+            );
+
+            if (!persistNotifications()) {
+              notifications = oldNotifications;
+            }
+            renderNotifications();
+          });
+          actions.appendChild(readButton);
+        }
+
+        if (item.link) {
+          const link = createElement("a", "", "Open page →");
+          link.href = item.link;
+          actions.appendChild(link);
+        }
+
+        const deleteButton = createElement(
+          "button", "delete-btn", "Delete"
+        );
+        deleteButton.type = "button";
+        deleteButton.addEventListener("click", () => {
+          if (!confirm("Delete this notification?")) return;
+
+          const oldNotifications = notifications;
+          notifications = notifications.filter(n => n.id !== item.id);
+
+          if (!persistNotifications()) {
+            notifications = oldNotifications;
+          }
+          renderNotifications();
+        });
+
+        actions.appendChild(deleteButton);
+        content.appendChild(actions);
+        card.appendChild(content);
+        list.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll("[data-filter]").forEach(button => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+
+        document.querySelectorAll("[data-filter]").forEach(item => {
+          item.classList.toggle("active", item === button);
+        });
+
+        renderNotifications();
+      });
+    });
+
+    searchInput.addEventListener("input", renderNotifications);
+
+    document.getElementById("markAllRead").addEventListener("click", () => {
+      const oldNotifications = notifications.map(item => ({ ...item }));
+      notifications = notifications.map(item => ({
+        ...item,
+        read: true
+      }));
+
+      if (!persistNotifications()) {
+        notifications = oldNotifications;
+      }
+
+      renderNotifications();
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    renderNotifications();
+  </script>
+
+</body>
+</html>

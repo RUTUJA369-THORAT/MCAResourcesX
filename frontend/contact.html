@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | MCAResourcesX</title>
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .contact-hero {
+      text-align: center;
+      padding: 65px 20px;
+      color: white;
+      background: linear-gradient(135deg, #172554, #4f46e5);
+      border-radius: 0 0 28px 28px;
+    }
+
+    .contact-hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 14px;
+    }
+
+    .contact-hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #e0e7ff;
+      line-height: 1.8;
+    }
+
+    .contact-container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 50px 20px;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-info {
+      padding: 30px;
+      background: #172554;
+      color: white;
+      border-radius: 18px;
+    }
+
+    .contact-info h2 {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+
+    .contact-info > p {
+      color: #cbd5e1;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .contact-info-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin: 24px 0;
+    }
+
+    .contact-info-icon {
+      flex-shrink: 0;
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #ffffff18;
+      font-size: 1.3rem;
+    }
+
+    .contact-info-item h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .contact-info-item p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .contact-form-card {
+      padding: 32px;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px #0f172a0a;
+    }
+
+    .contact-form-card h2 {
+      color: #172554;
+      margin-bottom: 8px;
+    }
+
+    .contact-form-card > p {
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      min-width: 0;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 13px;
+      background: white;
+      color: #0f172a;
+      font: inherit;
+      outline: none;
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px #6366f11c;
+    }
+
+    .contact-submit {
+      grid-column: 1 / -1;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #4f46e5;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .contact-submit:hover {
+      background: #3730a3;
+    }
+
+    .contact-message {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 13px;
+      border-radius: 9px;
+      line-height: 1.6;
+      font-size: 0.92rem;
+    }
+
+    .contact-message.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .contact-message.error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .contact-faq {
+      margin-top: 55px;
+    }
+
+    .contact-faq h2 {
+      color: #172554;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .faq-item {
+      padding: 22px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+    }
+
+    .faq-item h3 {
+      color: #172554;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .faq-item p {
+      color: #64748b;
+      line-height: 1.7;
+      font-size: 0.93rem;
+    }
+
+    @media (max-width: 760px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-info {
+        order: 2;
+      }
+
+      .contact-form-card {
+        order: 1;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .contact-container {
+        padding: 35px 15px;
+      }
+
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full-width,
+      .contact-submit,
+      .contact-message {
+        grid-column: 1;
+      }
+
+      .contact-form-card,
+      .contact-info {
+        padding: 23px;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span>📘</span> MCAResourcesX
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="papers.html">Question Papers</a>
+        <a href="coding.html">Coding</a>
+        <a href="projects.html">Projects</a>
+        <a href="placement.html">Placements</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="contact-hero">
+    <h1>Contact Us 📩</h1>
+    <p>
+      Have a question, suggestion, or problem with a learning resource?
+      Send us a message using the form below.
+    </p>
+  </section>
+
+  <main class="contact-container">
+    <div class="contact-layout">
+
+      <!-- Contact Information -->
+      <aside class="contact-info">
+        <h2>Get in Touch</h2>
+        <p>
+          We welcome feedback and suggestions that can help improve
+          the MCAResourcesX learning experience.
+        </p>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📚</div>
+          <div>
+            <h3>Study Resources</h3>
+            <p>
+              Contact us about study materials, syllabus information,
+              and question-paper resources.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon">💻</div>
+          <div>
+            <h3>Technical Support</h3>
+            <p>
+              Report website errors, broken links, or problems
+              using the available features.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon">💡</div>
+          <div>
+            <h3>Suggestions</h3>
+            <p>
+              Recommend new features or learning topics
+              for future improvements.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Contact Form -->
+      <section class="contact-form-card">
+        <h2>Send Us a Message</h2>
+        <p>Complete the form fields below.</p>
+
+        <form class="contact-form" id="contactForm">
+
+          <div class="form-group">
+            <label for="contactName">Full Name *</label>
+            <input
+              type="text"
+              id="contactName"
+              name="name"
+              placeholder="Enter your name"
+              minlength="2"
+              autocomplete="name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="contactEmail">Email Address *</label>
+            <input
+              type="email"
+              id="contactEmail"
+              name="email"
+              placeholder="Enter your email"
+              autocomplete="email"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="contactReason">Reason for Contact *</label>
+            <select id="contactReason" name="reason" required>
+              <option value="">Select a reason</option>
+              <option value="study-resources">Study Resources</option>
+              <option value="question-papers">Question Papers</option>
+              <option value="coding">Coding Practice</option>
+              <option value="placement">Placement Preparation</option>
+              <option value="technical-support">Technical Support</option>
+              <option value="suggestion">Suggestion</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contactSubject">Subject *</label>
+            <input
+              type="text"
+              id="contactSubject"
+              name="subject"
+              placeholder="Enter message subject"
+              required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="contactMessage">Your Message *</label>
+            <textarea
+              id="contactMessage"
+              name="message"
+              placeholder="Write your question or feedback..."
+              minlength="10"
+              maxlength="2000"
+              required></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label>
+              <input type="checkbox" id="contactConsent" required>
+              I agree to be contacted about this message.
+            </label>
+          </div>
+
+          <button type="submit" class="contact-submit">
+            Send Message →
+          </button>
+
+          <div id="formFeedback"
+            class="contact-message"
+            role="status"
+            aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Frequently Asked Questions -->
+    <section class="contact-faq">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3>Where can I find study materials?</h3>
+          <p>
+            Open the Resources page from the navigation menu
+            to browse the available study resources.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Can I practise programming?</h3>
+          <p>
+            Yes. Visit the Coding page to explore sample
+            programming questions and examples.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Where can I prepare for placements?</h3>
+          <p>
+            Visit the Placements page for aptitude practice,
+            technical interview topics, and resume guidance.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Does the contact form send an email?</h3>
+          <p>
+            Not yet. The current form demonstrates front-end validation.
+            A backend or form service is needed to deliver messages.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>📘 MCAResourcesX</h3>
+        <p>Your learning companion for MCA students.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="resources.html">Resources</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © <span id="year"></span> MCAResourcesX. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+  <script>
+    const contactForm = document.getElementById("contactForm");
+    const formFeedback = document.getElementById("formFeedback");
+
+    contactForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+
+      formFeedback.textContent =
+        "Your form is valid, but the message has not been sent. " +
+        "Connect a backend or email service to receive real messages.";
+
+      formFeedback.className = "contact-message success";
+    });
+  </script>
+
+</body>
+</html>

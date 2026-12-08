@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCA Syllabus | MCAResourcesX</title>
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        .syllabus-hero {
+            padding: 55px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+        }
+
+        .syllabus-hero h1 {
+            font-size: clamp(30px, 5vw, 44px);
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .syllabus-hero p {
+            color: #64748b;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .syllabus-container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px 50px;
+        }
+
+        .semester-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .semester-tab {
+            padding: 12px 22px;
+            border: 1px solid #dbeafe;
+            border-radius: 10px;
+            background: white;
+            color: #334155;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .semester-tab:hover,
+        .semester-tab.active {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+        }
+
+        .semester-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0 20px;
+        }
+
+        .semester-heading h2 {
+            color: #172554;
+            margin: 0;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .subject-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 23px;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.09);
+        }
+
+        .subject-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 23px;
+            margin-bottom: 16px;
+        }
+
+        .subject-card h3 {
+            font-size: 18px;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .subject-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .subject-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 18px;
+        }
+
+        .subject-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .subject-btn {
+            flex: 1;
+            padding: 10px 12px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #4f46e5;
+            background: #4f46e5;
+            color: white;
+            cursor: pointer;
+        }
+
+        .subject-btn.secondary {
+            background: white;
+            color: #4f46e5;
+        }
+
+        .subject-btn:hover {
+            opacity: 0.88;
+        }
+
+        .syllabus-note {
+            margin-top: 35px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            line-height: 1.7;
+        }
+
+        .empty-state {
+            padding: 35px;
+            text-align: center;
+            color: #64748b;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .semester-tab {
+                flex: 1;
+                padding: 10px 12px;
+            }
+
+            .subject-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span>📘</span> MCAResourcesX
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">☰</button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="resources.html">Resources</a>
+                <a href="syllabus.html" class="active">Syllabus</a>
+                <a href="papers.html">Question Papers</a>
+                <a href="coding.html">Coding</a>
+                <a href="projects.html">Projects</a>
+                <a href="placement.html">Placement</a>
+                <a href="login.html" class="nav-login">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="syllabus-hero">
+        <h1>MCA Semester-wise Syllabus</h1>
+        <p>
+            Explore subjects from all four semesters of your MCA program.
+            Access syllabus documents and organize your studies in one place.
+        </p>
+    </section>
+
+    <!-- Syllabus Content -->
+    <main class="syllabus-container">
+
+        <div class="semester-heading">
+            <div>
+                <h2>Explore Your Subjects</h2>
+                <p style="color:#64748b; margin-top:8px;">
+                    Select a semester to view its subjects.
+                </p>
+            </div>
+        </div>
+
+        <!-- Semester Buttons -->
+        <div class="semester-tabs" role="tablist"
+             aria-label="Select semester">
+            <button class="semester-tab active" data-semester="1"
+                    role="tab" aria-selected="true">Semester 1</button>
+            <button class="semester-tab" data-semester="2"
+                    role="tab" aria-selected="false">Semester 2</button>
+            <button class="semester-tab" data-semester="3"
+                    role="tab" aria-selected="false">Semester 3</button>
+            <button class="semester-tab" data-semester="4"
+                    role="tab" aria-selected="false">Semester 4</button>
+        </div>
+
+        <div class="semester-heading">
+            <h2 id="semesterTitle">Semester 1 Subjects</h2>
+            <span id="subjectCount" style="color:#64748b;">
+                4 subjects
+            </span>
+        </div>
+
+        <!-- Subject Cards -->
+        <div class="subject-grid" id="subjectGrid"></div>
+
+        <div class="syllabus-note">
+            <strong>📌 Important:</strong>
+            MCA syllabi may differ according to your university and academic
+            scheme. These subjects are examples for the website demonstration.
+            Replace them with the official syllabus applicable to your course.
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>📘 MCAResourcesX</h3>
+                <p>Your learning companion for MCA students.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="resources.html">Resources</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> MCAResourcesX. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+    <script>
+        const syllabusData = {
+            1: [
+                {
+                    title: "Programming with Python",
+                    icon: "🐍",
+                    description: "Programming fundamentals, control statements, functions, collections and file handling.",
+                    code: "MCA101"
+                },
+                {
+                    title: "Advanced Database Management",
+                    icon: "🗄️",
+                    description: "Database concepts, ER models, relational models, SQL and transaction management.",
+                    code: "MCA102"
+                },
+                {
+                    title: "Software Engineering",
+                    icon: "⚙️",
+                    description: "Software development life cycle, requirements, design, testing and maintenance.",
+                    code: "MCA103"
+                },
+                {
+                    title: "Computer Networks",
+                    icon: "🌐",
+                    description: "Network models, protocols, IP addressing, routing and network security basics.",
+                    code: "MCA104"
+                }
+            ],
+
+            2: [
+                {
+                    title: "Java Programming",
+                    icon: "☕",
+                    description: "Object-oriented programming, inheritance, interfaces, exceptions and collections.",
+                    code: "MCA201"
+                },
+                {
+                    title: "Data Structures",
+                    icon: "🧩",
+                    description: "Arrays, linked lists, stacks, queues, trees, graphs and searching algorithms.",
+                    code: "MCA202"
+                },
+                {
+                    title: "Operating Systems",
+                    icon: "💻",
+                    description: "Processes, threads, CPU scheduling, memory management and file systems.",
+                    code: "MCA203"
+                },
+                {
+                    title: "Web Technologies",
+                    icon: "🖥️",
+                    description: "HTML, CSS, JavaScript, client-server architecture and web application development.",
+                    code: "MCA204"
+                }
+            ],
+
+            3: [
+                {
+                    title: "Cloud Computing",
+                    icon: "☁️",
+                    description: "Cloud architecture, service models, deployment models and virtualization.",
+                    code: "MCA301"
+                },
+                {
+                    title: "Data Mining",
+                    icon: "📊",
+                    description: "Data preprocessing, classification, clustering and pattern discovery.",
+                    code: "MCA302"
+                },
+                {
+                    title: "Artificial Intelligence",
+                    icon: "🤖",
+                    description: "AI fundamentals, search techniques, knowledge representation and machine learning basics.",
+                    code: "MCA303"
+                },
+                {
+                    title: "Mobile Application Development",
+                    icon: "📱",
+                    description: "Mobile application concepts, UI design, application architecture and development.",
+                    code: "MCA304"
+                }
+            ],
+
+            4: [
+                {
+                    title: "Project Work",
+                    icon: "🚀",
+                    description: "Plan, develop, test and document a real-world software project.",
+                    code: "MCA401"
+                },
+                {
+                    title: "Cyber Security",
+                    icon: "🔐",
+                    description: "Security principles, encryption, authentication, threats and risk management.",
+                    code: "MCA402"
+                },
+                {
+                    title: "Elective Subject",
+                    icon: "📚",
+                    description: "Study an elective based on your university's curriculum and specialization.",
+                    code: "MCA403"
+                },
+                {
+                    title: "Professional Skills",
+                    icon: "🎯",
+                    description: "Technical communication, interview preparation, teamwork and career development.",
+                    code: "MCA404"
+                }
+            ]
+        };
+
+        const subjectGrid = document.getElementById("subjectGrid");
+        const semesterTitle = document.getElementById("semesterTitle");
+        const subjectCount = document.getElementById("subjectCount");
+        const semesterTabs = document.querySelectorAll(".semester-tab");
+
+        function renderSemester(semester) {
+            const subjects = syllabusData[semester] || [];
+
+            semesterTitle.textContent = `Semester ${semester} Subjects`;
+            subjectCount.textContent =
+                `${subjects.length} subject${subjects.length === 1 ? "" : "s"}`;
+
+            semesterTabs.forEach(tab => {
+                const selected = tab.dataset.semester === String(semester);
+                tab.classList.toggle("active", selected);
+                tab.setAttribute("aria-selected", String(selected));
+            });
+
+            subjectGrid.innerHTML = subjects.map(subject => `
+                <article class="subject-card">
+                    <div class="subject-icon">${subject.icon}</div>
+
+                    <h3>${subject.title}</h3>
+
+                    <p>${subject.description}</p>
+
+                    <div class="subject-meta">
+                        <span>Code: ${subject.code}</span>
+                        <span>Semester ${semester}</span>
+                    </div>
+
+                    <div class="subject-actions">
+                        <button class="subject-btn secondary"
+                            onclick="showSyllabusInfo('${subject.title}')">
+                            View Syllabus
+                        </button>
+
+                        <button class="subject-btn"
+                            onclick="downloadSyllabus('${subject.title}')">
+                            Download
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function showSyllabusInfo(subject) {
+            alert(
+                `Syllabus for ${subject}\\n\\n` +
+                "Add the official syllabus PDF URL to enable viewing."
+            );
+        }
+
+        function downloadSyllabus(subject) {
+            alert(
+                `The syllabus PDF for ${subject} has not been added yet.\\n\\n` +
+                "Upload the official PDF and connect its file link here."
+            );
+        }
+
+        semesterTabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                renderSemester(tab.dataset.semester);
+            });
+        });
+
+        renderSemester(1);
+    </script>
+
+</body>
+</html>

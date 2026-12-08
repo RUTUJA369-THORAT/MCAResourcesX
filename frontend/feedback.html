@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Feedback | MCAResourcesX</title>
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .feedback-page {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px 55px;
+    }
+
+    .feedback-hero {
+      background: linear-gradient(135deg, #172554, #4338ca, #6366f1);
+      color: white;
+      padding: 40px;
+      border-radius: 22px;
+      margin-bottom: 28px;
+    }
+
+    .feedback-hero h1 {
+      font-size: clamp(28px, 4vw, 38px);
+      margin: 0 0 12px;
+    }
+
+    .feedback-hero p {
+      color: #e0e7ff;
+      line-height: 1.8;
+      max-width: 650px;
+      margin: 0;
+    }
+
+    .feedback-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .feedback-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 17px;
+      padding: 25px;
+      margin-bottom: 22px;
+      box-shadow: 0 7px 22px rgba(15, 23, 42, .04);
+    }
+
+    .feedback-card h2 {
+      color: #172554;
+      font-size: 21px;
+      margin: 0 0 20px;
+    }
+
+    .feedback-form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-group label,
+    .rating-label {
+      font-weight: 700;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font: inherit;
+      background: white;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px #e0e7ff;
+    }
+
+    .form-group textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .rating-options {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .rating-options label {
+      cursor: pointer;
+    }
+
+    .rating-options input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .rating-options span {
+      display: block;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      min-width: 48px;
+      background: #f8fafc;
+      transition: .2s;
+    }
+
+    .rating-options input:checked + span {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      box-shadow: 0 0 0 2px #fde68a;
+    }
+
+    .rating-options input:focus-visible + span {
+      outline: 2px solid #4338ca;
+      outline-offset: 3px;
+    }
+
+    .rating-options span strong {
+      display: block;
+      font-size: 23px;
+      color: #d97706;
+    }
+
+    .rating-options span small {
+      color: #64748b;
+      font-size: 11px;
+    }
+
+    .submit-btn {
+      border: 0;
+      background: #4338ca;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: #3730a3;
+    }
+
+    .form-message {
+      display: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .form-message.success {
+      display: block;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+
+    .form-message.error {
+      display: block;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+
+    .feedback-stat {
+      padding: 19px;
+      background: #f8fafc;
+      border-radius: 12px;
+      margin-bottom: 13px;
+    }
+
+    .feedback-stat p {
+      color: #64748b;
+      margin: 0 0 7px;
+      font-size: 14px;
+    }
+
+    .feedback-stat strong {
+      color: #172554;
+      font-size: 27px;
+    }
+
+    .star-display {
+      color: #d97706;
+      letter-spacing: 3px;
+    }
+
+    .feedback-tips {
+      display: grid;
+      gap: 14px;
+    }
+
+    .tip-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .tip-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #eef2ff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .tip-item h3 {
+      margin: 0 0 5px;
+      font-size: 15px;
+      color: #1e293b;
+    }
+
+    .tip-item p {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .demo-notice {
+      padding: 14px 16px;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .submission-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .submission-item {
+      padding: 17px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .submission-item h3 {
+      color: #1e293b;
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+
+    .submission-item p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 8px 0;
+    }
+
+    .submission-meta {
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    .submission-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .submission-actions button {
+      padding: 8px 11px;
+      border: 0;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .delete-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #64748b;
+      padding: 25px 10px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      line-height: 1.7;
+    }
+
+    .privacy-note {
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.8;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 800px) {
+      .feedback-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .feedback-hero {
+        padding: 28px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .feedback-page {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .feedback-card {
+        padding: 18px;
+      }
+
+      .rating-options {
+        gap: 6px;
+      }
+
+      .rating-options span {
+        min-width: 40px;
+        padding: 9px 6px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span>📘</span> MCAResourcesX
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Toggle navigation">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="papers.html">Question Papers</a>
+        <a href="coding.html">Coding</a>
+        <a href="projects.html">Projects</a>
+        <a href="placement.html">Placements</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="feedback-page">
+
+    <!-- Header -->
+    <section class="feedback-hero">
+      <h1>💬 We Value Your Feedback</h1>
+      <p>
+        Help us improve MCAResourcesX. Share your experience, suggest
+        new features, or tell us how we can make learning easier for
+        MCA students.
+      </p>
+    </section>
+
+    <div class="demo-notice">
+      <strong>Demo mode:</strong> Feedback is saved in your current browser.
+      It is not sent to the website owner or stored in a central database.
+      Do not include passwords, personal identification numbers, or other
+      sensitive information.
+    </div>
+
+    <div class="feedback-layout">
+
+      <!-- Feedback Form -->
+      <section class="feedback-card">
+        <h2>✍️ Submit Your Feedback</h2>
+
+        <form id="feedbackForm" class="feedback-form">
+
+          <div class="form-group">
+            <label for="studentName">Name (optional)</label>
+            <input type="text" id="studentName"
+                   placeholder="Enter your name">
+          </div>
+
+          <div class="form-group">
+            <label for="feedbackCategory">Feedback Category *</label>
+            <select id="feedbackCategory" required>
+              <option value="">Select a category</option>
+              <option value="Website Experience">Website Experience</option>
+              <option value="Study Resources">Study Resources</option>
+              <option value="Question Papers">Question Papers</option>
+              <option value="Coding Practice">Coding Practice</option>
+              <option value="Project Ideas">Project Ideas</option>
+              <option value="Placement Preparation">Placement Preparation</option>
+              <option value="Technical Issue">Technical Issue</option>
+              <option value="Feature Suggestion">Feature Suggestion</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <fieldset style="border:0;padding:0;margin:0;">
+            <legend class="rating-label">Rate Your Experience *</legend>
+
+            <div class="rating-options">
+              <label>
+                <input type="radio" name="rating" value="1" required>
+                <span><strong>★</strong><small>1</small></span>
+              </label>
+
+              <label>
+                <input type="radio" name="rating" value="2">
+                <span><strong>★★</strong><small>2</small></span>
+              </label>
+
+              <label>
+                <input type="radio" name="rating" value="3">
+                <span><strong>★★★</strong><small>3</small></span>
+              </label>
+
+              <label>
+                <input type="radio" name="rating" value="4">
+                <span><strong>★★★★</strong><small>4</small></span>
+              </label>
+
+              <label>
+                <input type="radio" name="rating" value="5">
+                <span><strong>★★★★★</strong><small>5</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="feedbackTitle">Feedback Title *</label>
+            <input type="text" id="feedbackTitle"
+                   placeholder="Briefly describe your feedback"
+                   maxlength="100" required>
+          </div>
+
+          <div class="form-group">
+            <label for="feedbackMessage">Your Feedback *</label>
+            <textarea id="feedbackMessage"
+                      placeholder="Tell us what you liked or what we should improve..."
+                      maxlength="2000" required></textarea>
+            <small class="privacy-note">
+              Maximum 2,000 characters.
+            </small>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            Submit Feedback →
+          </button>
+
+          <div id="formStatus" class="form-message"
+               role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Sidebar -->
+      <aside>
+        <section class="feedback-card">
+          <h2>📊 Your Feedback Summary</h2>
+
+          <div class="feedback-stat">
+            <p>Feedback submissions in this browser</p>
+            <strong id="totalFeedback">0</strong>
+          </div>
+
+          <div class="feedback-stat">
+            <p>Your average rating</p>
+            <strong id="averageRating">—</strong>
+            <div id="averageStars" class="star-display">☆☆☆☆☆</div>
+          </div>
+
+          <p class="privacy-note">
+            These statistics reflect only feedback saved in this browser.
+            They do not represent all users' ratings.
+          </p>
+        </section>
+
+        <section class="feedback-card">
+          <h2>💡 What Can You Share?</h2>
+
+          <div class="feedback-tips">
+            <div class="tip-item">
+              <div class="tip-icon">📚</div>
+              <div>
+                <h3>Study Materials</h3>
+                <p>Suggest subjects, notes, syllabus details, or papers to add.</p>
+              </div>
+            </div>
+
+            <div class="tip-item">
+              <div class="tip-icon">💻</div>
+              <div>
+                <h3>Technical Improvements</h3>
+                <p>Report broken links, display problems, or search issues.</p>
+              </div>
+            </div>
+
+            <div class="tip-item">
+              <div class="tip-icon">🚀</div>
+              <div>
+                <h3>New Features</h3>
+                <p>Suggest coding tests, study planners, or additional tools.</p>
+              </div>
+            </div>
+
+            <div class="tip-item">
+              <div class="tip-icon">🎯</div>
+              <div>
+                <h3>Placement Preparation</h3>
+                <p>Recommend interview topics, aptitude practice, or resume features.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Saved Feedback -->
+    <section class="feedback-card" style="margin-top:25px;">
+      <h2>🗂️ My Submitted Feedback</h2>
+      <p style="color:#64748b;line-height:1.7;">
+        Review or delete feedback submissions stored in this browser.
+      </p>
+
+      <div id="submissionList" class="submission-list"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>📘 MCAResourcesX</h3>
+        <p>Your learning companion for MCA students.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="help.html">Help Center</a>
+        <a href="resources.html">Resources</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> MCAResourcesX. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+  <script>
+    const form = document.getElementById("feedbackForm");
+    const formStatus = document.getElementById("formStatus");
+    const submissionList = document.getElementById("submissionList");
+
+    async function loadFeedback() {
+      try {
+        const data = await window.authApp.api("/api/feedback");
+        return Array.isArray(data.feedback) ? data.feedback : [];
+      } catch {
+        return [];
+      }
+    }
+
+    let feedbackEntries = [];
+
+    function showStatus(message, success) {
+      formStatus.textContent = message;
+      formStatus.className =
+        "form-message " + (success ? "success" : "error");
+    }
+
+    function makeElement(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
+
+    function renderFeedback() {
+      submissionList.replaceChildren();
+
+      document.getElementById("totalFeedback").textContent =
+        feedbackEntries.length;
+
+      const average = feedbackEntries.length
+        ? feedbackEntries.reduce((sum, item) => sum + item.rating, 0)
+          / feedbackEntries.length
+        : null;
+
+      document.getElementById("averageRating").textContent =
+        average === null ? "—" : average.toFixed(1) + " / 5";
+
+      document.getElementById("averageStars").textContent =
+        average === null
+          ? "☆☆☆☆☆"
+          : "★".repeat(Math.round(average)) +
+            "☆".repeat(5 - Math.round(average));
+
+      if (feedbackEntries.length === 0) {
+        const empty = makeElement("div", "empty-state");
+        empty.appendChild(makeElement("div", "", "💬"));
+        empty.appendChild(makeElement("strong", "", "No feedback submitted yet"));
+        empty.appendChild(makeElement(
+          "p", "", "Your submitted feedback will appear here."
+        ));
+        submissionList.appendChild(empty);
+        return;
+      }
+
+      [...feedbackEntries]
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        .forEach(entry => {
+          const card = makeElement("article", "submission-item");
+
+          card.appendChild(makeElement("h3", "", entry.title));
+          card.appendChild(makeElement(
+            "div", "star-display", "★".repeat(entry.rating) +
+              "☆".repeat(5 - entry.rating)
+          ));
+          card.appendChild(makeElement(
+            "p", "", "Category: " + entry.category
+          ));
+          card.appendChild(makeElement("p", "", entry.message));
+
+          if (entry.name) {
+            card.appendChild(makeElement(
+              "p", "", "Submitted by: " + entry.name
+            ));
+          }
+
+          const date = new Date(entry.createdAt);
+          card.appendChild(makeElement(
+            "div",
+            "submission-meta",
+            Number.isNaN(date.getTime())
+              ? "Submission date unavailable"
+              : "Submitted on " + date.toLocaleString()
+          ));
+
+          const actions = makeElement("div", "submission-actions");
+          const deleteButton = makeElement(
+            "button", "delete-btn", "Delete Feedback"
+          );
+
+          deleteButton.type = "button";
+          deleteButton.addEventListener("click", async () => {
+            if (!confirm("Delete this feedback entry?")) return;
+            try {
+              await window.authApp.api("/api/feedback/" + entry.id, { method: "DELETE" });
+              feedbackEntries = feedbackEntries.filter(item => item.id !== entry.id);
+              renderFeedback();
+            } catch (error) { showStatus(error.message || "Unable to delete feedback.", false); }
+          });
+
+          actions.appendChild(deleteButton);
+          card.appendChild(actions);
+          submissionList.appendChild(card);
+        });
+    }
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const selectedRating = form.querySelector(
+        'input[name="rating"]:checked'
+      );
+
+      if (!selectedRating) {
+        showStatus("Please select a rating.", false);
+        return;
+      }
+
+      const entry = {
+        id: Date.now().toString(36) +
+            Math.random().toString(36).slice(2, 8),
+        name: document.getElementById("studentName").value.trim(),
+        category: document.getElementById("feedbackCategory").value,
+        rating: Number(selectedRating.value),
+        title: document.getElementById("feedbackTitle").value.trim(),
+        message: document.getElementById("feedbackMessage").value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const response = await window.authApp.api("/api/feedback", {
+          method: "POST", body: JSON.stringify(entry)
+        });
+        entry.id = response.id;
+        feedbackEntries.unshift(entry);
+      } catch (error) {
+        showStatus(error.message || "Unable to submit feedback.", false);
+        return;
+      }
+
+      form.reset();
+      showStatus("Thank you! Your feedback has been saved.", true);
+      renderFeedback();
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    (async () => {
+      feedbackEntries = await loadFeedback();
+      renderFeedback();
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Practice | MCAResourcesX</title>
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        .coding-hero {
+            padding: 55px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+        }
+
+        .coding-hero h1 {
+            color: #172554;
+            font-size: clamp(30px, 5vw, 44px);
+            margin-bottom: 12px;
+        }
+
+        .coding-hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .coding-container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px 50px;
+        }
+
+        .coding-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+
+        .coding-stat {
+            padding: 22px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+        }
+
+        .coding-stat p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .coding-stat h2 {
+            margin-top: 8px;
+            color: #4f46e5;
+            font-size: 28px;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            color: #172554;
+            font-size: 26px;
+        }
+
+        .language-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .language-card {
+            padding: 23px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            background: white;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .language-card:hover,
+        .language-card.active {
+            border-color: #4f46e5;
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .language-card.active {
+            background: #f5f3ff;
+        }
+
+        .language-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .language-card h3 {
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .language-card p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #64748b;
+        }
+
+        .practice-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .practice-toolbar select,
+        .practice-toolbar input {
+            padding: 11px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .practice-toolbar input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .practice-toolbar select {
+            min-width: 150px;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .problem-card {
+            display: flex;
+            flex-direction: column;
+            padding: 22px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            transition: 0.2s;
+        }
+
+        .problem-card:hover {
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .problem-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .problem-number {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .difficulty {
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .difficulty.Easy {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .difficulty.Medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .difficulty.Hard {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .problem-card h3 {
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .problem-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .problem-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .problem-tag {
+            padding: 5px 9px;
+            background: #eef2ff;
+            color: #4338ca;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .problem-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .problem-btn {
+            flex: 1;
+            padding: 11px;
+            border-radius: 8px;
+            border: 1px solid #4f46e5;
+            background: #4f46e5;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .problem-btn.secondary {
+            background: white;
+            color: #4f46e5;
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 35px;
+            border-radius: 12px;
+            background: #f8fafc;
+            color: #64748b;
+        }
+
+        .editor-panel {
+            display: none;
+            margin-top: 35px;
+            padding: 25px;
+            background: #0f172a;
+            border-radius: 15px;
+            color: white;
+        }
+
+        .editor-panel h2 {
+            margin-bottom: 12px;
+        }
+
+        .editor-panel p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .editor-panel pre {
+            padding: 18px;
+            overflow-x: auto;
+            border-radius: 10px;
+            background: #020617;
+            color: #a5f3fc;
+            line-height: 1.7;
+        }
+
+        .editor-panel .editor-note {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .editor-close {
+            float: right;
+            border: 1px solid #475569;
+            background: transparent;
+            color: white;
+            padding: 7px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .coding-note {
+            margin-top: 35px;
+            padding: 20px;
+            border: 1px solid #bfdbfe;
+            background: #eff6ff;
+            color: #1e40af;
+            border-radius: 12px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .problem-actions {
+                flex-direction: column;
+            }
+
+            .practice-toolbar {
+                align-items: stretch;
+            }
+
+            .practice-toolbar select,
+            .practice-toolbar input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span>📘</span> MCAResourcesX
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">☰</button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="resources.html">Resources</a>
+                <a href="syllabus.html">Syllabus</a>
+                <a href="papers.html">Question Papers</a>
+                <a href="coding.html" class="active">Coding</a>
+                <a href="projects.html">Projects</a>
+                <a href="placement.html">Placement</a>
+                <a href="login.html" class="nav-login">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="coding-hero">
+        <h1>Practice Coding. Build Your Skills.</h1>
+        <p>
+            Improve your programming skills with beginner-friendly problems,
+            data structures, algorithms, and interview practice.
+        </p>
+    </section>
+
+    <main class="coding-container">
+
+        <!-- Statistics -->
+        <section class="coding-stats">
+            <div class="coding-stat">
+                <p>Sample Problems</p>
+                <h2 id="totalProblems">12</h2>
+            </div>
+
+            <div class="coding-stat">
+                <p>Programming Languages</p>
+                <h2>4</h2>
+            </div>
+
+            <div class="coding-stat">
+                <p>Marked as Solved</p>
+                <h2 id="solvedCount">0</h2>
+            </div>
+        </section>
+
+        <!-- Languages -->
+        <h2 class="section-title">Choose Your Language</h2>
+
+        <section class="language-grid">
+            <button class="language-card active" data-language="Python">
+                <div class="language-icon">🐍</div>
+                <h3>Python</h3>
+                <p>Beginner-friendly syntax, problem solving, and data structures.</p>
+            </button>
+
+            <button class="language-card" data-language="Java">
+                <div class="language-icon">☕</div>
+                <h3>Java</h3>
+                <p>Object-oriented programming and interview preparation.</p>
+            </button>
+
+            <button class="language-card" data-language="C">
+                <div class="language-icon">💻</div>
+                <h3>C Programming</h3>
+                <p>Learn pointers, arrays, functions, and memory concepts.</p>
+            </button>
+
+            <button class="language-card" data-language="C++">
+                <div class="language-icon">⚡</div>
+                <h3>C++</h3>
+                <p>Practice STL, algorithms, object-oriented concepts, and logic.</p>
+            </button>
+        </section>
+
+        <!-- Problem List -->
+        <div class="practice-toolbar">
+            <input type="search" id="problemSearch"
+                   placeholder="Search coding problems..."
+                   aria-label="Search coding problems">
+
+            <select id="difficultyFilter" aria-label="Filter difficulty">
+                <option value="">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+
+            <select id="topicFilter" aria-label="Filter topic">
+                <option value="">All Topics</option>
+                <option value="Basics">Basics</option>
+                <option value="Arrays">Arrays</option>
+                <option value="Strings">Strings</option>
+                <option value="Linked List">Linked List</option>
+                <option value="Searching">Searching</option>
+                <option value="Algorithms">Algorithms</option>
+            </select>
+        </div>
+
+        <div class="practice-toolbar">
+            <h2 class="section-title" style="margin:0;">
+                Coding Problems
+            </h2>
+            <span id="problemCount" style="color:#64748b;">
+                Showing 12 problems
+            </span>
+        </div>
+
+        <section class="problem-grid" id="problemGrid"></section>
+
+        <div class="empty-state" id="emptyState">
+            <h3>No problems found</h3>
+            <p>Try changing your search or filter settings.</p>
+        </div>
+
+        <!-- Example Editor Panel -->
+        <section class="editor-panel" id="editorPanel">
+            <button class="editor-close" id="closeEditor">Close ✕</button>
+            <h2 id="editorTitle">Problem Details</h2>
+            <p id="editorDescription"></p>
+            <pre id="editorCode"></pre>
+            <p class="editor-note">
+                This is a sample code preview. To compile and execute code
+                inside the website, connect a secure code-execution service
+                or build a server-side execution system.
+            </p>
+        </section>
+
+        <div class="coding-note">
+            <strong>💡 Practice tip:</strong>
+            Try solving each problem yourself before viewing the example.
+            Start with easy problems, then progress to arrays, linked lists,
+            searching, and algorithms.
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>📘 MCAResourcesX</h3>
+                <p>Your learning companion for MCA students.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="resources.html">Resources</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> MCAResourcesX. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+    <script>
+        const problems = [
+            {
+                id: 1,
+                title: "Print Hello World",
+                topic: "Basics",
+                difficulty: "Easy",
+                description: "Write a program to display Hello World on the screen.",
+                code: {
+                    Python: 'print("Hello, World!")',
+                    Java: 'public class Main {\\n    public static void main(String[] args) {\\n        System.out.println("Hello, World!");\\n    }\\n}',
+                    C: '#include <stdio.h>\\nint main() {\\n    printf("Hello, World!");\\n    return 0;\\n}',
+                    "C++": '#include <iostream>\\nusing namespace std;\\nint main() {\\n    cout << "Hello, World!";\\n    return 0;\\n}'
+                }
+            },
+            {
+                id: 2,
+                title: "Add Two Numbers",
+                topic: "Basics",
+                difficulty: "Easy",
+                description: "Write a program to add two numbers and print their sum.",
+                code: {
+                    Python: 'a = 10\\nb = 20\\nprint("Sum:", a + b)',
+                    Java: 'int a = 10, b = 20;\\nSystem.out.println(a + b);',
+                    C: 'int a = 10, b = 20;\\nprintf("%d", a + b);',
+                    "C++": 'int a = 10, b = 20;\\ncout << a + b;'
+                }
+            },
+            {
+                id: 3,
+                title: "Check Even or Odd",
+                topic: "Basics",
+                difficulty: "Easy",
+                description: "Check whether a given integer is even or odd.",
+                code: {
+                    Python: 'n = 12\\nif n % 2 == 0:\\n    print("Even")\\nelse:\\n    print("Odd")',
+                    Java: 'int n = 12;\\nSystem.out.println(n % 2 == 0 ? "Even" : "Odd");',
+                    C: 'int n = 12;\\nprintf("%s", n % 2 == 0 ? "Even" : "Odd");',
+                    "C++": 'int n = 12;\\ncout << (n % 2 == 0 ? "Even" : "Odd");'
+                }
+            },
+            {
+                id: 4,
+                title: "Find the Largest Number",
+                topic: "Basics",
+                difficulty: "Easy",
+                description: "Find the largest among three given numbers.",
+                code: {
+                    Python: 'a, b, c = 10, 25, 15\\nprint(max(a, b, c))',
+                    Java: 'int a = 10, b = 25, c = 15;\\nSystem.out.println(Math.max(a, Math.max(b, c)));',
+                    C: 'int a = 10, b = 25, c = 15;\\nint max = a > b ? (a > c ? a : c) : (b > c ? b : c);\\nprintf("%d", max);',
+                    "C++": 'int a = 10, b = 25, c = 15;\\ncout << max(a, max(b, c));'
+                }
+            },
+            {
+                id: 5,
+                title: "Reverse a String",
+                topic: "Strings",
+                difficulty: "Easy",
+                description: "Reverse a string and display the result.",
+                code: {
+                    Python: 'text = "MCA"\\nprint(text[::-1])',
+                    Java: 'String text = "MCA";\\nSystem.out.println(new StringBuilder(text).reverse());',
+                    C: '/* Use a loop to print characters in reverse order. */',
+                    "C++": 'string text = "MCA";\\nreverse(text.begin(), text.end());\\ncout << text;'
+                }
+            },
+            {
+                id: 6,
+                title: "Check Palindrome",
+                topic: "Strings",
+                difficulty: "Easy",
+                description: "Check whether a word reads the same forward and backward.",
+                code: {
+                    Python: 'text = "madam"\\nprint(text == text[::-1])',
+                    Java: 'String text = "madam";\\nSystem.out.println(text.equals(new StringBuilder(text).reverse().toString()));',
+                    C: '/* Compare the string with its reverse. */',
+                    "C++": 'string text = "madam";\\nstring rev = text;\\nreverse(rev.begin(), rev.end());\\ncout << (text == rev);'
+                }
+            },
+            {
+                id: 7,
+                title: "Find Array Maximum",
+                topic: "Arrays",
+                difficulty: "Easy",
+                description: "Find the largest element in an array.",
+                code: {
+                    Python: 'numbers = [4, 8, 2, 15, 6]\\nprint(max(numbers))',
+                    Java: 'int[] a = {4, 8, 2, 15, 6};\\nint max = a[0];\\nfor (int n : a) if (n > max) max = n;\\nSystem.out.println(max);',
+                    C: 'int a[] = {4, 8, 2, 15, 6};\\nint max = a[0];\\nfor (int i = 1; i < 5; i++) if (a[i] > max) max = a[i];\\nprintf("%d", max);',
+                    "C++": 'int a[] = {4, 8, 2, 15, 6};\\ncout << *max_element(a, a + 5);'
+                }
+            },
+            {
+                id: 8,
+                title: "Linear Search",
+                topic: "Searching",
+                difficulty: "Easy",
+                description: "Find the position of a target value in a list.",
+                code: {
+                    Python: 'a = [5, 8, 2, 9]\\ntarget = 2\\nprint(a.index(target))',
+                    Java: 'int[] a = {5, 8, 2, 9};\\nfor (int i = 0; i < a.length; i++) if (a[i] == 2) System.out.println(i);',
+                    C: 'int a[] = {5, 8, 2, 9};\\nfor (int i = 0; i < 4; i++) if (a[i] == 2) printf("%d", i);',
+                    "C++": 'int a[] = {5, 8, 2, 9};\\nfor (int i = 0; i < 4; i++) if (a[i] == 2) cout << i;'
+                }
+            },
+            {
+                id: 9,
+                title: "Binary Search",
+                topic: "Searching",
+                difficulty: "Medium",
+                description: "Find a target in a sorted array using binary search.",
+                code: {
+                    Python: 'a = [2, 4, 6, 8, 10]\\nprint(a.index(8))',
+                    Java: 'int[] a = {2, 4, 6, 8, 10};\\nSystem.out.println(java.util.Arrays.binarySearch(a, 8));',
+                    C: '/* Use low, high, and mid to search a sorted array. */',
+                    "C++": 'int a[] = {2, 4, 6, 8, 10};\\ncout << (lower_bound(a, a + 5, 8) - a);'
+                }
+            },
+            {
+                id: 10,
+                title: "Factorial of a Number",
+                topic: "Algorithms",
+                difficulty: "Easy",
+                description: "Calculate the factorial of a non-negative integer.",
+                code: {
+                    Python: 'n = 5\\nfactorial = 1\\nfor i in range(1, n + 1):\\n    factorial *= i\\nprint(factorial)',
+                    Java: 'int n = 5, fact = 1;\\nfor (int i = 1; i <= n; i++) fact *= i;\\nSystem.out.println(fact);',
+                    C: 'int n = 5, fact = 1;\\nfor (int i = 1; i <= n; i++) fact *= i;\\nprintf("%d", fact);',
+                    "C++": 'int n = 5, fact = 1;\\nfor (int i = 1; i <= n; i++) fact *= i;\\ncout << fact;'
+                }
+            },
+            {
+                id: 11,
+                title: "Fibonacci Series",
+                topic: "Algorithms",
+                difficulty: "Medium",
+                description: "Print the first n terms of the Fibonacci sequence.",
+                code: {
+                    Python: 'a, b = 0, 1\\nfor _ in range(7):\\n    print(a, end=" ")\\n    a, b = b, a + b',
+                    Java: 'int a = 0, b = 1;\\nfor (int i = 0; i < 7; i++) {\\n    System.out.print(a + " ");\\n    int t = a + b; a = b; b = t;\\n}',
+                    C: 'int a = 0, b = 1;\\nfor (int i = 0; i < 7; i++) {\\nprintf("%d ", a); int t = a + b; a = b; b = t;\\n}',
+                    "C++": 'int a = 0, b = 1;\\nfor (int i = 0; i < 7; i++) {\\ncout << a << " "; int t = a + b; a = b; b = t;\\n}'
+                }
+            },
+            {
+                id: 12,
+                title: "Reverse a Linked List",
+                topic: "Linked List",
+                difficulty: "Hard",
+                description: "Reverse the links in a singly linked list.",
+                code: {
+                    Python: 'previous = None\\ncurrent = head\\nwhile current:\\n    next_node = current.next\\n    current.next = previous\\n    previous = current\\n    current = next_node\\nhead = previous',
+                    Java: 'Node previous = null, current = head;\\nwhile (current != null) {\\n    Node next = current.next;\\n    current.next = previous;\\n    previous = current;\\n    current = next;\\n}\\nhead = previous;',
+                    C: '/* Use previous, current, and next pointers to reverse links. */',
+                    "C++": '/* Use previous, current, and next pointers to reverse links. */'
+                }
+            }
+        ];
+
+        let selectedLanguage = "Python";
+        const solvedProblems = new Set();
+
+        const problemGrid = document.getElementById("problemGrid");
+        const problemSearch = document.getElementById("problemSearch");
+        const difficultyFilter = document.getElementById("difficultyFilter");
+        const topicFilter = document.getElementById("topicFilter");
+        const problemCount = document.getElementById("problemCount");
+        const emptyState = document.getElementById("emptyState");
+        const editorPanel = document.getElementById("editorPanel");
+
+        function renderProblems() {
+            const keyword = problemSearch.value.trim().toLowerCase();
+            const difficulty = difficultyFilter.value;
+            const topic = topicFilter.value;
+
+            const filtered = problems.filter(problem => {
+                const matchesKeyword =
+                    problem.title.toLowerCase().includes(keyword) ||
+                    problem.description.toLowerCase().includes(keyword) ||
+                    problem.topic.toLowerCase().includes(keyword);
+
+                return matchesKeyword &&
+                    (!difficulty || problem.difficulty === difficulty) &&
+                    (!topic || problem.topic === topic);
+            });
+
+            problemGrid.innerHTML = filtered.map(problem => `
+                <article class="problem-card">
+                    <div class="problem-top">
+                        <span class="problem-number">Problem #${problem.id}</span>
+                        <span class="difficulty ${problem.difficulty}">
+                            ${problem.difficulty}
+                        </span>
+                    </div>
+
+                    <h3>${problem.title}</h3>
+                    <p>${problem.description}</p>
+
+                    <div class="problem-tags">
+                        <span class="problem-tag">${problem.topic}</span>
+                        <span class="problem-tag">${selectedLanguage}</span>
+                    </div>
+
+                    <div class="problem-actions">
+                        <button class="problem-btn secondary"
+                            onclick="viewProblem(${problem.id})">
+                            View Example
+                        </button>
+
+                        <button class="problem-btn"
+                            onclick="toggleSolved(${problem.id})">
+                            ${solvedProblems.has(problem.id) ? "✓ Solved" : "Mark Solved"}
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+
+            problemCount.textContent =
+                `Showing ${filtered.length} of ${problems.length} problems`;
+
+            emptyState.style.display = filtered.length ? "none" : "block";
+        }
+
+        function viewProblem(id) {
+            const problem = problems.find(item => item.id === id);
+            if (!problem) return;
+
+            document.getElementById("editorTitle").textContent =
+                problem.title + " — " + selectedLanguage;
+
+            document.getElementById("editorDescription").textContent =
+                problem.description;
+
+            document.getElementById("editorCode").textContent =
+                problem.code[selectedLanguage] ||
+                "Example code is not available for this language.";
+
+            editorPanel.style.display = "block";
+            editorPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function toggleSolved(id) {
+            if (solvedProblems.has(id)) {
+                solvedProblems.delete(id);
+            } else {
+                solvedProblems.add(id);
+            }
+
+            document.getElementById("solvedCount").textContent =
+                solvedProblems.size;
+
+            renderProblems();
+        }
+
+        document.querySelectorAll(".language-card").forEach(card => {
+            card.addEventListener("click", () => {
+                selectedLanguage = card.dataset.language;
+
+                document.querySelectorAll(".language-card").forEach(item => {
+                    item.classList.toggle("active", item === card);
+                });
+
+                renderProblems();
+
+                if (editorPanel.style.display === "block") {
+                    const currentTitle =
+                        document.getElementById("editorTitle").textContent;
+                    const currentProblem = problems.find(problem =>
+                        currentTitle.startsWith(problem.title)
+                    );
+
+                    if (currentProblem) viewProblem(currentProblem.id);
+                }
+            });
+        });
+
+        problemSearch.addEventListener("input", renderProblems);
+        difficultyFilter.addEventListener("change", renderProblems);
+        topicFilter.addEventListener("change", renderProblems);
+
+        document.getElementById("closeEditor").addEventListener("click", () => {
+            editorPanel.style.display = "none";
+        });
+
+        renderProblems();
+    </script>
+
+</body>
+</html>

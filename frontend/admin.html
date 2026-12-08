@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | MCAResourcesX</title>
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .admin-page {
+      max-width: 1200px;
+      margin: 35px auto;
+      padding: 0 20px 50px;
+    }
+
+    .admin-header {
+      padding: 32px;
+      border-radius: 20px;
+      color: white;
+      background: linear-gradient(135deg, #172554, #4338ca, #6366f1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .admin-header h1 {
+      margin: 0 0 8px;
+    }
+
+    .admin-header p {
+      margin: 0;
+      color: #e0e7ff;
+    }
+
+    .admin-label {
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      padding: 9px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card,
+    .admin-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(15,23,42,.04);
+    }
+
+    .stat-card .stat-icon {
+      font-size: 27px;
+    }
+
+    .stat-card p {
+      color: #64748b;
+      margin: 12px 0 6px;
+      font-size: 14px;
+    }
+
+    .stat-card h2 {
+      color: #172554;
+      font-size: 29px;
+      margin: 0;
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .admin-card {
+      margin-bottom: 22px;
+    }
+
+    .admin-card h2 {
+      color: #172554;
+      font-size: 20px;
+      margin: 0 0 20px;
+    }
+
+    .admin-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .admin-form label {
+      font-weight: 600;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .admin-form input,
+    .admin-form select,
+    .admin-form textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font: inherit;
+      margin-top: 7px;
+      background: white;
+    }
+
+    .admin-form textarea {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    .admin-btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 15px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .primary-btn {
+      background: #4338ca;
+      color: white;
+    }
+
+    .primary-btn:hover {
+      background: #3730a3;
+    }
+
+    .secondary-btn {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .danger-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .resource-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .resource-item {
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .resource-item h3 {
+      margin: 0 0 7px;
+      color: #1e293b;
+      font-size: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    .resource-item p {
+      margin: 4px 0;
+      color: #64748b;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .resource-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .resource-actions button {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #64748b;
+      padding: 25px 10px;
+    }
+
+    .notice {
+      padding: 13px 15px;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .announcement-box {
+      background: #f8fafc;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #334155;
+    }
+
+    .search-box {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 11px;
+      margin-bottom: 15px;
+      font: inherit;
+    }
+
+    .small-note {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .admin-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 15px;
+      }
+
+      .stat-card h2 {
+        font-size: 24px;
+      }
+
+      .admin-header {
+        padding: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span>📘</span> MCAResourcesX
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Toggle navigation">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="papers.html">Question Papers</a>
+        <a href="coding.html">Coding</a>
+        <a href="projects.html">Projects</a>
+        <a href="placement.html">Placements</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="admin-page">
+
+    <section class="admin-header">
+      <div>
+        <h1>⚙️ Admin Panel</h1>
+        <p>Manage learning resources for MCA students.</p>
+      </div>
+      <span class="admin-label">Demo Administration</span>
+    </section>
+
+    <div class="notice">
+      <strong>Demo mode:</strong> This page stores data in the current browser.
+      It does not provide real admin authentication or upload resources to a server.
+      Do not use it to manage real student accounts or sensitive information.
+    </div>
+
+    <!-- Statistics -->
+    <section class="admin-stats">
+      <div class="stat-card">
+        <span class="stat-icon">📚</span>
+        <p>Total Resources</p>
+        <h2 id="resourceCount">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">📝</span>
+        <p>Question Papers</p>
+        <h2 id="paperCount">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">💡</span>
+        <p>Project Ideas</p>
+        <h2 id="projectCount">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">📢</span>
+        <p>Announcements</p>
+        <h2 id="announcementCount">0</h2>
+      </div>
+    </section>
+
+    <div class="admin-layout">
+
+      <!-- Add resource -->
+      <section>
+        <div class="admin-card">
+          <h2>➕ Add Learning Resource</h2>
+
+          <form id="resourceForm" class="admin-form">
+            <label>
+              Resource Title *
+              <input type="text" id="resourceTitle"
+                     placeholder="e.g. Python Programming Notes" required>
+            </label>
+
+            <label>
+              Resource Category *
+              <select id="resourceCategory" required>
+                <option value="Notes">Study Notes</option>
+                <option value="Syllabus">Syllabus</option>
+                <option value="Question Paper">Question Paper</option>
+                <option value="Project">Project</option>
+                <option value="Coding">Coding Practice</option>
+                <option value="Placement">Placement Material</option>
+              </select>
+            </label>
+
+            <label>
+              Semester
+              <select id="resourceSemester">
+                <option value="All Semesters">All Semesters</option>
+                <option value="Semester 1">Semester 1</option>
+                <option value="Semester 2">Semester 2</option>
+                <option value="Semester 3">Semester 3</option>
+                <option value="Semester 4">Semester 4</option>
+              </select>
+            </label>
+
+            <label>
+              Resource Link
+              <input type="url" id="resourceUrl"
+                     placeholder="https://example.com/resource.pdf">
+            </label>
+
+            <label>
+              Short Description
+              <textarea id="resourceDescription"
+                        placeholder="Describe this learning resource"></textarea>
+            </label>
+
+            <button class="admin-btn primary-btn" type="submit">
+              Add Resource
+            </button>
+          </form>
+
+          <p class="small-note">
+            Add only links you are authorized to share. A URL is saved as a
+            reference; this form does not upload a file.
+          </p>
+        </div>
+
+        <!-- Add announcement -->
+        <div class="admin-card">
+          <h2>📢 Create Announcement</h2>
+
+          <form id="announcementForm" class="admin-form">
+            <label>
+              Announcement Title *
+              <input type="text" id="announcementTitle"
+                     placeholder="e.g. Internal Exam Schedule" required>
+            </label>
+
+            <label>
+              Announcement Message *
+              <textarea id="announcementMessage"
+                        placeholder="Write your announcement..."
+                        required></textarea>
+            </label>
+
+            <button class="admin-btn primary-btn" type="submit">
+              Publish Announcement
+            </button>
+          </form>
+
+          <div id="announcementList"></div>
+        </div>
+      </section>
+
+      <!-- Resource management -->
+      <section class="admin-card">
+        <h2>📋 Manage Resources</h2>
+
+        <input type="search" id="resourceSearch" class="search-box"
+               placeholder="Search resources..." aria-label="Search resources">
+
+        <div id="resourceList" class="resource-list"></div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>📘 MCAResourcesX</h3>
+        <p>Your learning companion for MCA students.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="resources.html">Resources</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> MCAResourcesX. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+  <script>
+    const STORAGE_KEY = "mcaAdminResources";
+    const ANNOUNCEMENT_KEY = "mcaAdminAnnouncements";
+
+    const resourceForm = document.getElementById("resourceForm");
+    const announcementForm = document.getElementById("announcementForm");
+    const resourceList = document.getElementById("resourceList");
+    const announcementList = document.getElementById("announcementList");
+    const resourceSearch = document.getElementById("resourceSearch");
+
+    let resources = loadArray(STORAGE_KEY);
+    let announcements = loadArray(ANNOUNCEMENT_KEY);
+    let editingId = null;
+
+    function loadArray(key) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(value) ? value : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveArray(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch {
+        alert("Could not save data. Check browser storage settings.");
+        return false;
+      }
+    }
+
+    function makeId() {
+      return Date.now().toString(36) +
+        Math.random().toString(36).slice(2, 8);
+    }
+
+    function makeElement(tag, className, textContent) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (textContent !== undefined) {
+        element.textContent = textContent;
+      }
+      return element;
+    }
+
+    function renderResources() {
+      resourceList.replaceChildren();
+
+      const searchTerm = resourceSearch.value.trim().toLowerCase();
+
+      const filtered = resources.filter(resource =>
+        [resource.title, resource.category, resource.semester,
+         resource.description]
+          .join(" ")
+          .toLowerCase()
+          .includes(searchTerm)
+      );
+
+      if (filtered.length === 0) {
+        resourceList.appendChild(
+          makeElement("p", "empty-state", "No resources found. Add a resource to get started.")
+        );
+      }
+
+      filtered.forEach(resource => {
+        const item = makeElement("article", "resource-item");
+        const info = makeElement("div");
+        info.appendChild(makeElement("h3", "", resource.title));
+        info.appendChild(makeElement(
+          "p", "", resource.category + " • " + resource.semester
+        ));
+
+        if (resource.description) {
+          info.appendChild(makeElement("p", "", resource.description));
+        }
+
+        if (resource.url) {
+          const link = makeElement("a", "", "Open resource link");
+          link.href = resource.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.style.fontSize = "13px";
+          info.appendChild(link);
+        }
+
+        const actions = makeElement("div", "resource-actions");
+
+        const editButton = makeElement("button", "admin-btn secondary-btn", "Edit");
+        editButton.type = "button";
+        editButton.addEventListener("click", () => editResource(resource.id));
+
+        const deleteButton = makeElement("button", "admin-btn danger-btn", "Delete");
+        deleteButton.type = "button";
+        deleteButton.addEventListener("click", () => deleteResource(resource.id));
+
+        actions.append(editButton, deleteButton);
+        item.append(info, actions);
+        resourceList.appendChild(item);
+      });
+
+      document.getElementById("resourceCount").textContent = resources.length;
+      document.getElementById("paperCount").textContent =
+        resources.filter(item => item.category === "Question Paper").length;
+      document.getElementById("projectCount").textContent =
+        resources.filter(item => item.category === "Project").length;
+      document.getElementById("announcementCount").textContent =
+        announcements.length;
+    }
+
+    function resetResourceForm() {
+      resourceForm.reset();
+      editingId = null;
+      resourceForm.querySelector('button[type="submit"]').textContent =
+        "Add Resource";
+    }
+
+    resourceForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const title = document.getElementById("resourceTitle").value.trim();
+      const category = document.getElementById("resourceCategory").value;
+      const semester = document.getElementById("resourceSemester").value;
+      const url = document.getElementById("resourceUrl").value.trim();
+      const description =
+        document.getElementById("resourceDescription").value.trim();
+
+      if (!title) return;
+
+      const record = {
+        id: editingId || makeId(),
+        title,
+        category,
+        semester,
+        url,
+        description
+      };
+
+      const previousResources = [...resources];
+
+      if (editingId) {
+        resources = resources.map(item =>
+          item.id === editingId ? record : item
+        );
+      } else {
+        resources.unshift(record);
+      }
+
+      if (!saveArray(STORAGE_KEY, resources)) {
+        resources = previousResources;
+        return;
+      }
+
+      resetResourceForm();
+      renderResources();
+    });
+
+    function editResource(id) {
+      const resource = resources.find(item => item.id === id);
+      if (!resource) return;
+
+      editingId = id;
+      document.getElementById("resourceTitle").value = resource.title;
+      document.getElementById("resourceCategory").value = resource.category;
+      document.getElementById("resourceSemester").value = resource.semester;
+      document.getElementById("resourceUrl").value = resource.url || "";
+      document.getElementById("resourceDescription").value =
+        resource.description || "";
+
+      resourceForm.querySelector('button[type="submit"]').textContent =
+        "Save Changes";
+
+      resourceForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function deleteResource(id) {
+      if (!confirm("Delete this resource?")) return;
+
+      const previousResources = resources;
+      resources = resources.filter(item => item.id !== id);
+
+      if (!saveArray(STORAGE_KEY, resources)) {
+        resources = previousResources;
+        return;
+      }
+
+      if (editingId === id) resetResourceForm();
+      renderResources();
+    }
+
+    resourceSearch.addEventListener("input", renderResources);
+
+    function renderAnnouncements() {
+      announcementList.replaceChildren();
+
+      if (announcements.length === 0) {
+        announcementList.appendChild(
+          makeElement("p", "small-note", "No announcements published yet.")
+        );
+        return;
+      }
+
+      announcements.forEach(announcement => {
+        const box = makeElement("div", "announcement-box");
+        box.appendChild(makeElement("strong", "", announcement.title));
+        box.appendChild(makeElement("p", "", announcement.message));
+
+        const removeButton = makeElement(
+          "button", "admin-btn danger-btn", "Delete Announcement"
+        );
+        removeButton.type = "button";
+        removeButton.addEventListener("click", () => {
+          if (!confirm("Delete this announcement?")) return;
+
+          const previousAnnouncements = announcements;
+          announcements = announcements.filter(
+            item => item.id !== announcement.id
+          );
+
+          if (!saveArray(ANNOUNCEMENT_KEY, announcements)) {
+            announcements = previousAnnouncements;
+            return;
+          }
+
+          renderAnnouncements();
+          renderResources();
+        });
+
+        box.appendChild(removeButton);
+        announcementList.appendChild(box);
+      });
+    }
+
+    announcementForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const title =
+        document.getElementById("announcementTitle").value.trim();
+      const message =
+        document.getElementById("announcementMessage").value.trim();
+
+      if (!title || !message) return;
+
+      const previousAnnouncements = [...announcements];
+
+      announcements.unshift({
+        id: makeId(),
+        title,
+        message,
+        createdAt: new Date().toISOString()
+      });
+
+      if (!saveArray(ANNOUNCEMENT_KEY, announcements)) {
+        announcements = previousAnnouncements;
+        return;
+      }
+
+      announcementForm.reset();
+      renderAnnouncements();
+      renderResources();
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    renderResources();
+    renderAnnouncements();
+  </script>
+
+</body>
+</html>

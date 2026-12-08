@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Papers | MCAResourcesX</title>
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        .papers-hero {
+            padding: 55px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+        }
+
+        .papers-hero h1 {
+            font-size: clamp(30px, 5vw, 44px);
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .papers-hero p {
+            color: #64748b;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .papers-container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px 50px;
+        }
+
+        .papers-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            padding: 22px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+        }
+
+        .stat-card span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .stat-card h2 {
+            margin-top: 8px;
+            color: #4f46e5;
+            font-size: 28px;
+        }
+
+        .papers-filter {
+            padding: 22px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            margin-bottom: 30px;
+        }
+
+        .papers-filter h2 {
+            color: #172554;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 14px;
+        }
+
+        .filter-grid input,
+        .filter-grid select {
+            width: 100%;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .filter-btn {
+            padding: 11px 18px;
+            border: 1px solid #4f46e5;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .filter-btn.reset {
+            background: white;
+            color: #4f46e5;
+        }
+
+        .papers-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .papers-heading h2 {
+            color: #172554;
+            margin: 0;
+        }
+
+        .papers-heading span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .papers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .paper-card {
+            padding: 22px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+            transition: 0.2s;
+        }
+
+        .paper-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.09);
+        }
+
+        .paper-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: #eef2ff;
+            border-radius: 12px;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .paper-card h3 {
+            color: #1e293b;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .paper-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .paper-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .paper-tag {
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #eef2ff;
+            color: #4338ca;
+            font-size: 12px;
+        }
+
+        .paper-tag.exam {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .paper-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .paper-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #4f46e5;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .paper-btn.secondary {
+            background: white;
+            color: #4f46e5;
+        }
+
+        .no-results {
+            display: none;
+            padding: 35px 20px;
+            text-align: center;
+            color: #64748b;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .upload-note {
+            margin-top: 35px;
+            padding: 20px;
+            border: 1px solid #bfdbfe;
+            background: #eff6ff;
+            color: #1e40af;
+            border-radius: 12px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 800px) {
+            .filter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 500px) {
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .paper-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span>📘</span> MCAResourcesX
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">☰</button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="resources.html">Resources</a>
+                <a href="syllabus.html">Syllabus</a>
+                <a href="papers.html" class="active">Question Papers</a>
+                <a href="coding.html">Coding</a>
+                <a href="projects.html">Projects</a>
+                <a href="placement.html">Placement</a>
+                <a href="login.html" class="nav-login">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="papers-hero">
+        <h1>Previous Year Question Papers</h1>
+        <p>
+            Prepare for your MCA examinations with subject-wise question papers.
+            Search, filter, and practice using the papers available on the platform.
+        </p>
+    </section>
+
+    <main class="papers-container">
+
+        <!-- Statistics -->
+        <section class="papers-stats">
+            <div class="stat-card">
+                <span>Total Sample Papers</span>
+                <h2 id="totalPapers">8</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Semesters</span>
+                <h2>4</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Exam Types</span>
+                <h2>3</h2>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="papers-filter">
+            <h2>Find Question Papers</h2>
+
+            <div class="filter-grid">
+                <input type="search" id="searchInput"
+                       placeholder="Search subject or keyword..."
+                       aria-label="Search question papers">
+
+                <select id="semesterFilter" aria-label="Filter by semester">
+                    <option value="">All Semesters</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                </select>
+
+                <select id="examFilter" aria-label="Filter by exam type">
+                    <option value="">All Exam Types</option>
+                    <option value="Regular">Regular</option>
+                    <option value="Supplementary">Supplementary</option>
+                    <option value="Mock Test">Mock Test</option>
+                </select>
+
+                <select id="yearFilter" aria-label="Filter by year">
+                    <option value="">All Years</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                </select>
+            </div>
+
+            <div class="filter-actions">
+                <button class="filter-btn" id="searchButton">Search</button>
+                <button class="filter-btn reset" id="resetButton">Reset</button>
+            </div>
+        </section>
+
+        <!-- Paper List -->
+        <div class="papers-heading">
+            <h2>Available Papers</h2>
+            <span id="resultCount">Showing 8 papers</span>
+        </div>
+
+        <section class="papers-grid" id="papersGrid">
+
+            <article class="paper-card" data-semester="1"
+                     data-exam="Regular" data-year="2025"
+                     data-title="Python Programming">
+                <div class="paper-icon">🐍</div>
+                <h3>Python Programming</h3>
+                <p>Practice programming fundamentals, functions, collections, and file handling.</p>
+                <div class="paper-tags">
+                    <span class="paper-tag">Semester 1</span>
+                    <span class="paper-tag exam">Regular</span>
+                    <span class="paper-tag">2025</span>
+                </div>
+                <div class="paper-actions">
+                    <button class="paper-btn secondary"
+                            onclick="openPaper('Python Programming')">View Paper</button>
+                    <button class="paper-btn"
+                            onclick="downloadPaper('Python Programming')">Download</button>
+                </div>
+            </article>
+
+            <article class="paper-card" data-semester="1"
+                     data-exam="Regular" data-year="2024"
+                     data-title="Advanced Database Management">
+                <div class="paper-icon">🗄️</div>
+                <h3>Advanced Database Management</h3>
+                <p>Practice ER diagrams, relational models, SQL queries, and database concepts.</p>
+                <div class="paper-tags">
+                    <span class="paper-tag">Semester 1</span>
+                    <span class="paper-tag exam">Regular</span>
+                    <span class="paper-tag">2024</span>
+                </div>
+                <div class="paper-actions">
+                    <button class="paper-btn secondary"
+                            onclick="openPaper('Advanced Database Management')">View Paper</button>
+                    <button class="paper-btn"
+                            onclick="downloadPaper('Advanced Database Management')">Download</button>
+                </div>
+            </article>
+
+            <article class="paper-card" data-semester="1"
+                     data-exam="Mock Test" data-year="2026"
+                     data-title="Software Engineering">
+                <div class="paper-icon">⚙️</div>
+                <h3>Software Engineering</h3>
+                <p>Revise SDLC, software models, requirement analysis, and software testing.</p>
+                <div class="paper-tags">
+                    <span class="paper-tag">Semester 1</span>
+                    <span class="paper-tag exam">Mock Test</span>
+                    <span class="paper-tag">2026</span>
+                </div>
+                <div class="paper-actions">
+                    <button class="paper-btn secondary"
+                            onclick="openPaper('Software Engineering')">View Paper</button>
+                    <button class="paper-btn"
+                            onclick="downloadPaper('Software Engineering')">Download</button>
+                </div>
+            </article>
+
+            <article class="paper-card" data-semester="2"
+                     data-exam="Regular" data-year="2025"
+                     data-title="Java Programming">
+                <div class="paper-icon">☕</div>
+                <h3>Java Programming</h3>
+                <p>Practice object-oriented concepts, inheritance, exception handling, and collections.</p>
+                <div class="paper-tags">
+                    <span class="paper-tag">Semester 2</span>
+                    <span class="paper-tag exam">Regular</span>
+                    <span class="paper-tag">2025</span>
+                </div>
+                <div class="paper-actions">
+                    <button class="paper-btn secondary"
+                            onclick="openPaper('Java Programming')">View Paper</button>
+                    <button class="paper-btn"
+                            onclick="downloadPaper('Java Programming')">Download</button>
+                </div>
+            </article>
+
+            <article class="paper-card" data-semester="2"
+                     data-exam="Supplementary" data-year="2024"
+                     data-title="Data Structures">
+                <div class="paper-icon">🧩</div>
+                <h3>Data Structures</h3>
+                <p>Practice linked lists, stacks, queues, trees, searching, and sorting.</p>
+                <div class="paper-tags">
+                    <span class="paper-tag">Semester 2</span>
+                    <span class="paper-tag exam">Supplementary</span>
+                    <span class="paper-tag">2024</span>
+                </div>
+                <div class="paper-actions">
+                    <button class="paper-btn secondary"
+                            onclick="openPaper('Data Structures')">View Paper</button>
+                    <button class="paper-btn"
+                            onclick="downloadPaper('Data Structures')">Download</button>
+                </div>
+            </article>
+
+            <article class="paper-card" data-semester="3"
+                     data-exam="Regular" data-year="2025"
+                     data-title="Cloud Computing">
+                <div class="paper-icon">☁️</div>
+                <h3>Cloud Computing</h3>
+                <p>Review cloud architecture, service models, deployment models, and virtualization.</p>
+                <div class="paper-tags">
+                    <span class="paper-tag">Semester 3</span>
+                    <span class="paper-tag exam">Regular</span>
+                    <span class="paper-tag">2025</span>
+                </div>
+                <div class="paper-actions">
+                    <button class="paper-btn secondary"
+                            onclick="openPaper('Cloud Computing')">View Paper</button>
+                    <button class="paper-btn"
+                            onclick="downloadPaper('Cloud Computing')">Download</button>
+                </div>
+            </article>
+
+            <article class="paper-card" data-semester="3"
+                     data-exam="Mock Test" data-year="2026"
+                     data-title="Data Mining">
+                <div class="paper-icon">📊</div>
+                <h3>Data Mining</h3>
+                <p>Practice classification, clustering, preprocessing, and pattern discovery.</p>
+                <div class="paper-tags">
+                    <span class="paper-tag">Semester 3</span>
+                    <span class="paper-tag exam">Mock Test</span>
+                    <span class="paper-tag">2026</span>
+                </div>
+                <div class="paper-actions">
+                    <button class="paper-btn secondary"
+                            onclick="openPaper('Data Mining')">View Paper</button>
+                    <button class="paper-btn"
+                            onclick="downloadPaper('Data Mining')">Download</button>
+                </div>
+            </article>
+
+            <article class="paper-card" data-semester="4"
+                     data-exam="Regular" data-year="2024"
+                     data-title="Cyber Security">
+                <div class="paper-icon">🔐</div>
+                <h3>Cyber Security</h3>
+                <p>Revise security principles, encryption, authentication, threats, and prevention.</p>
+                <div class="paper-tags">
+                    <span class="paper-tag">Semester 4</span>
+                    <span class="paper-tag exam">Regular</span>
+                    <span class="paper-tag">2024</span>
+                </div>
+                <div class="paper-actions">
+                    <button class="paper-btn secondary"
+                            onclick="openPaper('Cyber Security')">View Paper</button>
+                    <button class="paper-btn"
+                            onclick="downloadPaper('Cyber Security')">Download</button>
+                </div>
+            </article>
+
+        </section>
+
+        <div class="no-results" id="noResults">
+            <h3>No question papers found</h3>
+            <p>Try another subject, semester, exam type, or year.</p>
+        </div>
+
+        <div class="upload-note">
+            <strong>📌 Note:</strong>
+            These are demonstration listings for your project. Add actual
+            question-paper PDF files and verify their university, subject,
+            semester, and examination year before publishing them.
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>📘 MCAResourcesX</h3>
+                <p>Your learning companion for MCA students.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="resources.html">Resources</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> MCAResourcesX. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+    <script>
+        const paperCards = Array.from(
+            document.querySelectorAll(".paper-card")
+        );
+
+        const searchInput = document.getElementById("searchInput");
+        const semesterFilter = document.getElementById("semesterFilter");
+        const examFilter = document.getElementById("examFilter");
+        const yearFilter = document.getElementById("yearFilter");
+        const resultCount = document.getElementById("resultCount");
+        const noResults = document.getElementById("noResults");
+        const totalPapers = document.getElementById("totalPapers");
+
+        totalPapers.textContent = paperCards.length;
+
+        function filterPapers() {
+            const keyword = searchInput.value.trim().toLowerCase();
+            const semester = semesterFilter.value;
+            const exam = examFilter.value;
+            const year = yearFilter.value;
+
+            let visibleCount = 0;
+
+            paperCards.forEach(card => {
+                const title = card.dataset.title.toLowerCase();
+                const text = card.textContent.toLowerCase();
+
+                const matchesKeyword =
+                    !keyword ||
+                    title.includes(keyword) ||
+                    text.includes(keyword);
+
+                const matchesSemester =
+                    !semester || card.dataset.semester === semester;
+
+                const matchesExam =
+                    !exam || card.dataset.exam === exam;
+
+                const matchesYear =
+                    !year || card.dataset.year === year;
+
+                const visible =
+                    matchesKeyword &&
+                    matchesSemester &&
+                    matchesExam &&
+                    matchesYear;
+
+                card.style.display = visible ? "" : "none";
+
+                if (visible) visibleCount++;
+            });
+
+            resultCount.textContent =
+                `Showing ${visibleCount} of ${paperCards.length} papers`;
+
+            noResults.style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+        document.getElementById("searchButton")
+            .addEventListener("click", filterPapers);
+
+        searchInput.addEventListener("input", filterPapers);
+        semesterFilter.addEventListener("change", filterPapers);
+        examFilter.addEventListener("change", filterPapers);
+        yearFilter.addEventListener("change", filterPapers);
+
+        document.getElementById("resetButton")
+            .addEventListener("click", () => {
+                searchInput.value = "";
+                semesterFilter.value = "";
+                examFilter.value = "";
+                yearFilter.value = "";
+                filterPapers();
+            });
+
+        function openPaper(subject) {
+            alert(
+                `Question paper: ${subject}\\n\\n` +
+                "Add the PDF file URL to enable viewing."
+            );
+        }
+
+        function downloadPaper(subject) {
+            alert(
+                `The question paper for ${subject} is not uploaded yet.\\n\\n` +
+                "Add the actual PDF file URL to enable downloading."
+            );
+        }
+
+        filterPapers();
+    </script>
+
+</body>
+</html>

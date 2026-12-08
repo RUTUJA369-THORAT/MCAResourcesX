@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MCAResourcesX | Home</title>
+
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="index.html" class="logo">
+                🎓 MCAResources<span>X</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a class="active" href="index.html">Home</a>
+                <a href="resources.html">Resources</a>
+                <a href="syllabus.html">Syllabus</a>
+                <a href="papers.html">Question Papers</a>
+                <!-- <a href="coding.html">Coding</a>
+                <a href="projects.html">Projects</a>
+                <a href="placement.html">Placement</a> -->
+                <a href="login.html" class="login-btn">Login</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <span class="tagline">
+                        MCA STUDENT RESOURCE PLATFORM
+                    </span>
+
+                    <h1>
+                        Your MCA Journey,
+                        <span>Simplified.</span>
+                    </h1>
+
+                    <p>
+                        Everything you need to learn, practice, and prepare
+                        for your career — all in one place.
+                    </p>
+
+                    <form class="search-box" id="searchForm">
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search notes, subjects, projects..."
+                            aria-label="Search resources"
+                            required
+                        >
+
+                        <button type="submit">Search →</button>
+                    </form>
+
+                    <div class="hero-tags">
+                        <span>Study Notes</span>
+                        <span>Programming</span>
+                        <span>Projects</span>
+                    </div>
+                </div>
+
+                <div class="hero-illustration" aria-hidden="true">
+                    <div class="circle circle-one"></div>
+                    <div class="circle circle-two"></div>
+                    <div class="hero-emoji">🎓</div>
+                    <div class="floating-book">📚</div>
+                    <div class="floating-code">💻</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Resource Categories -->
+        <section class="section container">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Explore Resources</h2>
+                    <p>Everything you need for your MCA studies.</p>
+                </div>
+
+                <a href="resources.html" class="text-link">
+                    View All →
+                </a>
+            </div>
+
+            <div class="category-grid">
+
+                <a href="resources.html" class="category-card">
+                    <div class="category-icon blue">📘</div>
+                    <h3>Study Materials</h3>
+                    <p>Notes, PDFs and subject-wise study material.</p>
+                    <span class="card-link">Explore Notes →</span>
+                </a>
+
+                <a href="papers.html" class="category-card">
+                    <div class="category-icon green">📄</div>
+                    <h3>Question Papers</h3>
+                    <p>Previous university papers for exam preparation.</p>
+                    <span class="card-link">View Papers →</span>
+                </a>
+
+                <a href="coding.html" class="category-card">
+                    <div class="category-icon purple">💻</div>
+                    <h3>Coding Hub</h3>
+                    <p>Programming examples and practical programs.</p>
+                    <span class="card-link">Start Coding →</span>
+                </a>
+
+                <a href="projects.html" class="category-card">
+                    <div class="category-icon orange">💡</div>
+                    <h3>Project Hub</h3>
+                    <p>Mini projects, major projects and project ideas.</p>
+                    <span class="card-link">Explore Projects →</span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Popular Resources -->
+        <section class="section container">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Popular Learning Resources</h2>
+                    <p>Useful resources to begin your preparation.</p>
+                </div>
+            </div>
+
+            <div class="resource-grid">
+
+                <article class="resource-card">
+                    <div class="resource-icon">PY</div>
+                    <div class="resource-details">
+                        <h3>Python Programming Notes</h3>
+                        <p>Programming · PDF</p>
+                        <a href="resources.html">View Resource →</a>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-icon green">DB</div>
+                    <div class="resource-details">
+                        <h3>Advanced Database Systems</h3>
+                        <p>Database · Study Notes</p>
+                        <a href="resources.html">View Resource →</a>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-icon purple">SE</div>
+                    <div class="resource-details">
+                        <h3>Software Engineering</h3>
+                        <p>Software Engineering · Notes</p>
+                        <a href="resources.html">View Resource →</a>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-icon orange">DS</div>
+                    <div class="resource-details">
+                        <h3>Data Structures and Algorithms</h3>
+                        <p>Programming · Study Notes</p>
+                        <a href="resources.html">View Resource →</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Placement Section -->
+        <section class="container section">
+            <div class="career-banner">
+
+                <div>
+                    <span class="tagline">CAREER DEVELOPMENT</span>
+
+                    <h2>Prepare for Your Dream Career</h2>
+
+                    <p>
+                        Practice aptitude, improve coding skills,
+                        prepare for interviews, and build your resume.
+                    </p>
+
+                    <a href="placement.html" class="primary-btn">
+                        Start Preparation →
+                    </a>
+                </div>
+
+                <div class="career-icon" aria-hidden="true">
+                    🚀
+                </div>
+
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="section container">
+
+            <div class="section-heading centered">
+                <div>
+                    <h2>How MCAResourcesX Works</h2>
+                    <p>Three simple steps to improve your learning.</p>
+                </div>
+            </div>
+
+            <div class="steps-grid">
+
+                <article class="step-card">
+                    <div class="step-number">01</div>
+                    <h3>Find Resources</h3>
+                    <p>Search for notes, papers and coding materials.</p>
+                </article>
+
+                <article class="step-card">
+                    <div class="step-number">02</div>
+                    <h3>Learn and Practice</h3>
+                    <p>Study concepts and practice programming questions.</p>
+                </article>
+
+                <article class="step-card">
+                    <div class="step-number">03</div>
+                    <h3>Build Your Future</h3>
+                    <p>Develop projects and prepare for job interviews.</p>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    🎓 MCAResources<span>X</span>
+                </a>
+
+                <p>
+                    Learn. Practice. Build Your Future.
+                    Your MCA learning journey starts here.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="resources.html">Study Materials</a>
+                <a href="syllabus.html">MCA Syllabus</a>
+                <a href="papers.html">Question Papers</a>
+                <a href="coding.html">Coding Hub</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>More</h3>
+                <a href="projects.html">Project Hub</a>
+                <a href="placement.html">Placement Preparation</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © <span id="currentYear"></span> MCAResourcesX.
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+
+</body>
+</html>
