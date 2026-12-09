@@ -657,7 +657,8 @@
       if (!window.authApp) return;
       const verified = await window.authApp.verifyBackendSession();
       if (verified) {
-        window.location.replace(getRedirectTarget());
+        const intended = window.authApp.consumePostLoginRedirect();
+        window.location.replace(intended || getRedirectTarget());
       }
     });
 
@@ -820,10 +821,13 @@
 
       btnEl.disabled = true;
       try {
+        try {
+          sessionStorage.setItem("postLoginRedirect", getRedirectTarget());
+        } catch {}
         const { error } = await client.auth.signInWithOAuth({
           provider: "google",
           options: {
-            redirectTo: window.authApp.getOAuthRedirectUrl(getRedirectTarget())
+            redirectTo: window.authApp.getOAuthRedirectUrl("dashboard.html")
           }
         });
         if (error) {

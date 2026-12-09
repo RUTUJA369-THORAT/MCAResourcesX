@@ -17,19 +17,48 @@ function loadEnvFile(envPath) {
   return result;
 }
 
-const localEnv = loadEnvFile(path.join(__dirname, ".env"));
+const configPath = path.join(__dirname, "assets", "config.js");
+const isProduction =
+  process.env.VERCEL === "1" || process.env.NODE_ENV === "production";
+const localEnv = isProduction
+  ? {}
+  : loadEnvFile(path.join(__dirname, ".env"));
+
 const getEnv = (key, fallback = "") =>
   process.env[key] !== undefined ? process.env[key] : (localEnv[key] ?? fallback);
 
+const apiBaseUrl = getEnv(
+  "API_BASE_URL",
+  isProduction ? "" : "http://localhost:5000"
+).replace(/\/+$/, "");
+
+const supabaseUrl = getEnv("SUPABASE_URL", "").replace(/\/+$/, "");
+const supabasePublishableKey = getEnv("SUPABASE_PUBLISHABLE_KEY", "");
+const googleClientId = getEnv("GOOGLE_CLIENT_ID", "");
+const oauthRedirectUrl = getEnv("OAUTH_REDIRECT_URL", "");
+
+if (isProduction) {
+  if (!apiBaseUrl || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(apiBaseUrl)) {
+    throw new Error(
+      "Production build failed: API_BASE_URL must be set to a non-localhost URL in Vercel Environment Variables."
+    );
+  }
+  if (!supabaseUrl || !supabasePublishableKey) {
+    throw new Error(
+      "Production build failed: SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY are required in Vercel Environment Variables."
+    );
+  }
+}
+
 const config = {
-  NODE_ENV: getEnv("NODE_ENV", "development"),
-  API_BASE_URL: getEnv("API_BASE_URL", "http://localhost:5000").replace(/\/+$/, ""),
-  SUPABASE_URL: getEnv("SUPABASE_URL", "").replace(/\/+$/, ""),
-  SUPABASE_PUBLISHABLE_KEY: getEnv("SUPABASE_PUBLISHABLE_KEY", ""),
-  GOOGLE_CLIENT_ID: getEnv("GOOGLE_CLIENT_ID", ""),
-  OAUTH_REDIRECT_URL: getEnv("OAUTH_REDIRECT_URL", ""),
+  NODE_ENV: isProduction ? "production" : getEnv("NODE_ENV", "development"),
+  API_BASE_URL: apiBaseUrl,
+  SUPABASE_URL: supabaseUrl,
+  SUPABASE_PUBLISHABLE_KEY: supabasePublishableKey,
+  GOOGLE_CLIENT_ID: googleClientId,
+  OAUTH_REDIRECT_URL: oauthRedirectUrl,
 };
 
 const output = `window.APP_CONFIG = ${JSON.stringify(config, null, 2)};\n`;
-fs.writeFileSync(path.join(__dirname, "assets", "config.js"), output, "utf8");
+fs.writeFileSync(configPath, output, "utf8");
 console.log("Generated assets/config.js with API_BASE_URL =", config.API_BASE_URL);

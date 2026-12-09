@@ -16,7 +16,10 @@ const rawCorsOrigin = (process.env.CORS_ORIGIN || "*").trim();
 const allowedOrigins =
   rawCorsOrigin === "*"
     ? "*"
-    : rawCorsOrigin.split(",").map((origin) => origin.trim()).filter(Boolean);
+    : rawCorsOrigin
+        .split(",")
+        .map((origin) => origin.trim().replace(/\/+$/, ""))
+        .filter(Boolean);
 
 app.use(
   cors({

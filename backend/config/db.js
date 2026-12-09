@@ -18,6 +18,11 @@ const poolConfig = {
 
 if (process.env.DB_SSL === "true" || process.env.MYSQL_SSL === "true") {
   poolConfig.ssl = { rejectUnauthorized: false };
+} else if (
+  poolConfig.host === "localhost" ||
+  poolConfig.host === "127.0.0.1"
+) {
+  poolConfig.allowPublicKeyRetrieval = true;
 }
 
 const pool = mysql.createPool(poolConfig);

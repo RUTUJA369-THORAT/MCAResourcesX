@@ -1,13 +1,17 @@
 
 /* ===== Global Styles ===== */
 :root {
-    --navy: #102a43;
-    --blue: #1677ee;
-    --light-blue: #eaf4ff;
-    --text: #203247;
-    --muted: #6b7c93;
+    --navy: #0f172a;
+    --navy-soft: #1e293b;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --light-blue: #eff6ff;
+    --text: #1e293b;
+    --muted: #64748b;
     --white: #ffffff;
-    --border: #dce7f2;
+    --border: #e2e8f0;
+    --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 14px 32px rgba(15, 23, 42, 0.09);
 }
 
 * {
@@ -21,8 +25,8 @@ html {
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f5f8fc;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: #f8fafc;
     color: var(--text);
     line-height: 1.6;
 }
@@ -71,15 +75,20 @@ input {
 
 /* ===== Navigation ===== */
 .navbar {
-    background: var(--navy);
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
     color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.14);
 }
 
 .nav-content {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 75px;
+    min-height: 74px;
     gap: 20px;
 }
 
@@ -87,6 +96,7 @@ input {
     font-size: 22px;
     font-weight: 800;
     white-space: nowrap;
+    letter-spacing: -0.3px;
 }
 
 .logo span {
@@ -96,12 +106,14 @@ input {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 17px;
+    gap: 18px;
 }
 
 .nav-links a {
-    font-size: 13px;
-    color: #dbeafe;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #cbd5e1;
+    transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .nav-links a:hover,
@@ -109,11 +121,20 @@ input {
     color: white;
 }
 
-.nav-links .login-btn {
-    padding: 9px 15px;
-    border-radius: 8px;
-    background: var(--blue);
+.nav-links .login-btn,
+.nav-links .nav-login {
+    padding: 9px 17px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
     color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.nav-links .login-btn:hover,
+.nav-links .nav-login:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
 }
 
 .menu-toggle {
@@ -127,9 +148,9 @@ input {
 
 /* ===== Hero Section ===== */
 .hero {
-    background: linear-gradient(120deg, #102a43, #14558c);
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
     color: white;
-    padding: 55px 0;
+    padding: 68px 0;
 }
 
 .hero-content {
@@ -140,16 +161,21 @@ input {
 }
 
 .tagline {
+    display: inline-block;
     color: #38bdf8;
     font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1.3px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    background: rgba(56, 189, 248, 0.12);
+    padding: 5px 12px;
+    border-radius: 999px;
 }
 
 .hero h1 {
-    font-size: clamp(34px, 4vw, 51px);
-    line-height: 1.15;
-    margin: 16px 0;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.12;
+    margin: 18px 0;
+    letter-spacing: -0.6px;
 }
 
 .hero h1 span {
@@ -158,17 +184,18 @@ input {
 
 .hero-text > p {
     max-width: 540px;
-    color: #d7e7f7;
-    margin-bottom: 22px;
+    color: #e2e8f0;
+    margin-bottom: 24px;
 }
 
 .search-box {
     background: white;
     display: flex;
     gap: 8px;
-    padding: 6px;
-    border-radius: 10px;
+    padding: 7px;
+    border-radius: 12px;
     max-width: 540px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.25);
 }
 
 .search-box input {
@@ -176,18 +203,25 @@ input {
     min-width: 0;
     border: none;
     outline: none;
-    padding: 12px;
+    padding: 12px 14px;
 }
 
 .search-box button,
 .primary-btn {
     border: none;
-    border-radius: 8px;
-    background: var(--blue);
+    border-radius: 9px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
     color: white;
-    padding: 12px 17px;
-    font-weight: bold;
+    padding: 12px 19px;
+    font-weight: 600;
     cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box button:hover,
+.primary-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
 }
 
 .hero-tags {
@@ -262,16 +296,17 @@ input {
 
 .category-card {
     background: white;
-    padding: 23px;
+    padding: 25px;
     border: 1px solid var(--border);
-    border-radius: 14px;
-    transition: 0.2s;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .category-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px #102a4312;
-    border-color: #a7ceff;
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+    border-color: #93c5fd;
 }
 
 .category-icon {
@@ -327,11 +362,19 @@ input {
 .resource-card {
     background: white;
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 14px;
     padding: 20px;
     display: flex;
     gap: 15px;
     align-items: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.resource-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #93c5fd;
 }
 
 .resource-icon {
@@ -376,14 +419,15 @@ input {
 
 /* ===== Career Banner ===== */
 .career-banner {
-    background: linear-gradient(120deg, #102a43, #14558c);
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
     color: white;
-    padding: 35px;
-    border-radius: 17px;
+    padding: 40px;
+    border-radius: 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
+    box-shadow: var(--shadow-md);
 }
 
 .career-banner h2 {
@@ -415,9 +459,16 @@ input {
 
 .step-card {
     background: white;
-    padding: 24px;
+    padding: 26px;
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
 }
 
 .step-number {

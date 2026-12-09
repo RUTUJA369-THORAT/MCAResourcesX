@@ -4,5 +4,5 @@ window.APP_CONFIG = {
   "SUPABASE_URL": "https://wvyvjtfxkcvhaxtnybni.supabase.co",
   "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_nsLqLHiatvwbLXf-pQLmQg_ornsz4v8",
   "GOOGLE_CLIENT_ID": "445024749921-343f40a64vdo1o1hid8lq40com37larv.apps.googleusercontent.com",
-  "OAUTH_REDIRECT_URL": "https://wvyvjtfxkcvhaxtnybni.supabase.co/auth/v1/callback"
+  "OAUTH_REDIRECT_URL": "http://127.0.0.1:5501/dashboard.html"
 };
