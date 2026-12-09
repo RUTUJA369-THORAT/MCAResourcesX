@@ -255,65 +255,66 @@
 <body>
 
   <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="index.html" class="logo">
-        <span>📘</span> MCAResourcesX
-      </a>
+  <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <svg class="brand-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>MCAResources<span>X</span></span>
+            </a>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Toggle navigation">☰</button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
 
-      <div class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="resources.html">Resources</a>
-        <a href="syllabus.html">Syllabus</a>
-        <a href="papers.html">Question Papers</a>
-        <a href="coding.html">Coding</a>
-        <a href="projects.html">Projects</a>
-        <a href="placement.html">Placements</a>
-        <a href="dashboard.html" class="active">Dashboard</a>
-        <a href="login.html">Login</a>
-      </div>
-    </div>
-  </nav>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="resources.html">Resources</a>
+                <a href="syllabus.html">Syllabus</a>
+                <a href="papers.html">Question Papers</a>
+                <a href="coding.html">Coding</a>
+                <a href="projects.html">Projects</a>
+                <a href="placement.html">Placement</a>
+                <a href="login.html" class="login-btn">Login</a>
+            </nav>
+        </div>
+    </header>
 
   <main class="dashboard-container">
 
     <!-- Welcome -->
     <section class="dashboard-welcome">
       <div>
-        <h1 id="welcomeTitle">Welcome to Your Dashboard! 👋</h1>
+        <h1 id="welcomeTitle">Welcome to Your Dashboard</h1>
         <p>
           Continue learning, practise coding, and prepare
           for your next academic or career goal.
         </p>
       </div>
-      <div class="welcome-icon">🎓</div>
+      <div class="welcome-icon" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
     </section>
 
     <!-- Statistics -->
     <section class="dashboard-stats">
       <article class="stat-card">
-        <div class="stat-icon">📚</div>
+        <div class="stat-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
         <strong>06</strong>
         <span>Learning Sections</span>
       </article>
 
       <article class="stat-card">
-        <div class="stat-icon">💻</div>
+        <div class="stat-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
         <strong id="solvedCount">0</strong>
         <span>Coding Problems Marked Solved</span>
       </article>
 
       <article class="stat-card">
-        <div class="stat-icon">📖</div>
+        <div class="stat-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
         <strong id="resourceCount">0</strong>
         <span>Resources Marked Completed</span>
       </article>
 
       <article class="stat-card">
-        <div class="stat-icon">🎯</div>
+        <div class="stat-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
         <strong>30 Days</strong>
         <span>Suggested Placement Plan</span>
       </article>
@@ -330,7 +331,7 @@
 
       <div class="dashboard-grid">
         <article class="dashboard-card">
-          <div class="dashboard-card-icon">📘</div>
+          <div class="dashboard-card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
           <h3>Study Resources</h3>
           <p>
             Explore subject notes, learning material,
@@ -342,7 +343,7 @@
         </article>
 
         <article class="dashboard-card">
-          <div class="dashboard-card-icon">🗂️</div>
+          <div class="dashboard-card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg></div>
           <h3>Syllabus</h3>
           <p>
             Review semester-wise syllabus topics
@@ -354,7 +355,7 @@
         </article>
 
         <article class="dashboard-card">
-          <div class="dashboard-card-icon">📝</div>
+          <div class="dashboard-card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
           <h3>Question Papers</h3>
           <p>
             Browse sample previous-year papers
@@ -366,7 +367,7 @@
         </article>
 
         <article class="dashboard-card">
-          <div class="dashboard-card-icon">💻</div>
+          <div class="dashboard-card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
           <h3>Coding Practice</h3>
           <p>
             Work on programming exercises and
@@ -378,7 +379,7 @@
         </article>
 
         <article class="dashboard-card">
-          <div class="dashboard-card-icon">🚀</div>
+          <div class="dashboard-card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
           <h3>Project Ideas</h3>
           <p>
             Discover project ideas and plan practical
@@ -390,7 +391,7 @@
         </article>
 
         <article class="dashboard-card">
-          <div class="dashboard-card-icon">🎯</div>
+          <div class="dashboard-card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
           <h3>Placement Preparation</h3>
           <p>
             Practise aptitude, prepare for interviews,
@@ -463,7 +464,7 @@
         </section>
 
         <aside class="quick-tips">
-          <h3>💡 Study Tips</h3>
+          <h3>Study Tips</h3>
           <ul>
             <li>Set a daily study goal and follow a consistent routine.</li>
             <li>Revise one important topic every day.</li>
@@ -484,7 +485,7 @@
   <footer class="footer">
     <div class="footer-content">
       <div>
-        <h3>📘 MCAResourcesX</h3>
+        <h3 style="display:flex;align-items:center;gap:8px;"><svg class="brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> MCAResourcesX</h3>
         <p>Your learning companion for MCA students.</p>
       </div>
 
@@ -513,7 +514,7 @@
 
     if (studentName) {
       document.getElementById("welcomeTitle").textContent =
-        "Welcome, " + studentName + "! 👋";
+        "Welcome, " + studentName;
     }
 
     // Read demo progress values saved by other pages, if available.

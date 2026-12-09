@@ -13,42 +13,49 @@
     }
 
     .auth-wrapper {
-      min-height: 75vh;
+      min-height: calc(100vh - 150px);
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 45px 16px;
+      padding: 24px 16px;
     }
 
     .auth-card {
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
-      max-width: 920px;
+      max-width: 900px;
       width: 100%;
       background: white;
-      border-radius: 22px;
+      border-radius: 18px;
       overflow: hidden;
+      border: 1px solid #e2e8f0;
       box-shadow: 0 15px 45px #0f172a14;
     }
 
     .auth-banner {
-      background: linear-gradient(145deg, #172554, #4f46e5);
+      background: linear-gradient(145deg, #0f172a, #1e3a8a, #3730a3);
       color: white;
-      padding: 45px 32px;
+      padding: 34px 28px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
     .auth-banner .book-icon {
-      font-size: 3rem;
-      margin-bottom: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      color: #38bdf8;
+      margin-bottom: 16px;
     }
 
     .auth-banner h1 {
-      font-size: 2rem;
+      font-size: 1.7rem;
       line-height: 1.25;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .auth-banner p {
@@ -69,7 +76,7 @@
     }
 
     .auth-form-area {
-      padding: 40px 36px;
+      padding: 30px 32px;
     }
 
     .auth-tabs {
@@ -257,6 +264,30 @@
       border-color: #94a3b8;
     }
 
+    .demo-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .demo-btn:hover {
+      background: #eef2ff;
+      border-color: #6366f1;
+      color: #312e81;
+    }
+
     .auth-message {
       display: none;
       margin-top: 16px;
@@ -328,34 +359,36 @@
 <body>
 
   <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="index.html" class="logo">
-        <span>📘</span> MCAResourcesX
-      </a>
+  <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <svg class="brand-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>MCAResources<span>X</span></span>
+            </a>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Toggle navigation">☰</button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
 
-      <div class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="resources.html">Resources</a>
-        <a href="syllabus.html">Syllabus</a>
-        <a href="papers.html">Question Papers</a>
-        <a href="coding.html">Coding</a>
-        <a href="projects.html">Projects</a>
-        <a href="placement.html">Placements</a>
-        <a href="login.html" class="active">Login</a>
-      </div>
-    </div>
-  </nav>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="resources.html">Resources</a>
+                <a href="syllabus.html">Syllabus</a>
+                <a href="papers.html">Question Papers</a>
+                <a href="coding.html">Coding</a>
+                <a href="projects.html">Projects</a>
+                <a href="placement.html">Placement</a>
+                <a href="login.html" class="login-btn active">Login</a>
+            </nav>
+        </div>
+    </header>
 
   <!-- Authentication Section -->
   <main class="auth-wrapper">
     <div class="auth-card">
 
       <section class="auth-banner">
-        <div class="book-icon">📚</div>
+        <div class="book-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
         <h1>Welcome to MCAResourcesX</h1>
         <p>
           Your learning companion for MCA studies, coding practice,
@@ -363,8 +396,9 @@
         </p>
 
         <ul class="auth-benefits">
-          <li>✓ Study resources</li>
-          <li>✓ Syllabus and papers</li>
+          <li>Study notes &amp; PDFs</li>
+          <li>MCA syllabus &amp; question papers</li>
+          <li>Personal study planner</li>
         </ul>
       </section>
 
@@ -439,6 +473,11 @@
               <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.7 1.27 6.62l4 3.11C6.22 6.88 8.87 4.77 12 4.77z"/>
             </svg>
             Continue with Google
+          </button>
+
+          <button type="button" class="demo-btn" id="demoLoginBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Continue as Demo Student
           </button>
 
           <div class="auth-message" id="loginMessage"
@@ -559,7 +598,7 @@
   <footer class="footer">
     <div class="footer-content">
       <div>
-        <h3>📘 MCAResourcesX</h3>
+        <h3 style="display:flex;align-items:center;gap:8px;"><svg class="brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> MCAResourcesX</h3>
         <p>Your learning companion for MCA students.</p>
       </div>
 
@@ -846,6 +885,13 @@
 
     document.getElementById("googleRegisterBtn").addEventListener("click", function () {
       handleGoogleLogin(document.getElementById("registerMessage"), this);
+    });
+
+    document.getElementById("demoLoginBtn").addEventListener("click", function () {
+      if (!window.authApp || !window.authApp.loginAsDemoUser) return;
+      window.authApp.loginAsDemoUser();
+      const target = getRedirectTarget();
+      window.location.href = target;
     });
 
     document.getElementById("forgotPassword").addEventListener("click", async event => {

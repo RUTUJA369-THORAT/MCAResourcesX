@@ -28,6 +28,31 @@ const PROTECTED_PAGES = new Set([
     "feedback.html",
     "notifications.html",
 ]);
+const DEMO_STORAGE_KEY = "mcaDemoSession";
+
+function getDemoSession() {
+    try {
+        const raw = localStorage.getItem(DEMO_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.email) return parsed;
+    } catch {}
+    return null;
+}
+
+function loginAsDemoUser() {
+    const demoUser = {
+        id: "demo-student",
+        email: "demo@mcaresourcesx.local",
+        full_name: "Demo Student",
+        course: "MCA",
+        provider: "demo",
+        role: "student",
+        is_active: 1,
+    };
+    localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(demoUser));
+    return demoUser;
+}
 
 function getCurrentPageName() {
     const parts = window.location.pathname.split("/").filter(Boolean);
@@ -172,7 +197,10 @@ async function verifyAuthSessionDetailed() {
     pendingVerificationPromise = (async () => {
         const client = getSupabaseClient();
         if (!client) {
-            return { status: "unauthenticated" };
+            const demoUser = getDemoSession();
+            return demoUser
+                ? { status: "authenticated", isDemo: true, session: null, user: demoUser, profile: null }
+                : { status: "unauthenticated" };
         }
 
         const { data, error } = await client.auth.getSession();
@@ -183,7 +211,10 @@ async function verifyAuthSessionDetailed() {
         }
 
         if (!session) {
-            return { status: "unauthenticated" };
+            const demoUser = getDemoSession();
+            return demoUser
+                ? { status: "authenticated", isDemo: true, session: null, user: demoUser, profile: null }
+                : { status: "unauthenticated" };
         }
 
         // Proactively refresh if expired or within 30 seconds of expiring
@@ -307,6 +338,9 @@ async function apiRequest(path, options = {}) {
 }
 
 async function logoutUser() {
+    try {
+        localStorage.removeItem(DEMO_STORAGE_KEY);
+    } catch {}
     const client = getSupabaseClient();
     if (client) {
         await client.auth.signOut();
@@ -332,17 +366,14 @@ function updateNavbarAuthState(isAuthenticated, user) {
         return;
     }
 
-    if (
-        getCurrentPageName() !== "dashboard.html" &&
-        !navLinks.querySelector('a[href="dashboard.html"]')
-    ) {
+    if (!navLinks.querySelector('a[href="dashboard.html"]')) {
         const dashLink = document.createElement("a");
         dashLink.href = "dashboard.html";
         dashLink.dataset.authDashboard = "1";
-        dashLink.textContent =
-            user && (user.full_name || user.user_metadata?.full_name)
-                ? `Hi, ${(user.full_name || user.user_metadata.full_name).split(" ")[0]}`
-                : "Dashboard";
+        if (getCurrentPageName() === "dashboard.html") {
+            dashLink.className = "active";
+        }
+        dashLink.textContent = "Dashboard";
         navLinks.insertBefore(dashLink, existingAuthControl);
     }
 
@@ -412,7 +443,9 @@ function applyAuthenticatedPageData(authData) {
         const welcomeEl = document.getElementById("welcomeTitle");
         if (welcomeEl && !params.get("name")) {
             const displayName = user.full_name || user.email || "Student";
-            welcomeEl.textContent = `Welcome, ${displayName}! 👋`;
+            welcomeEl.textContent = authData.isDemo
+                ? `Welcome, ${displayName} (Demo Mode)`
+                : `Welcome, ${displayName}`;
         }
     }
 
@@ -449,6 +482,7 @@ window.authApp = {
     getClient: getSupabaseClient,
     getOAuthRedirectUrl,
     consumePostLoginRedirect,
+    loginAsDemoUser,
     syncUserWithBackend,
     verifyBackendSession,
     verifyAuthSessionDetailed,

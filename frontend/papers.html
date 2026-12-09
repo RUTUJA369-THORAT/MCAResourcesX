@@ -257,16 +257,16 @@
 <body>
 
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
+    <header class="navbar">
+        <div class="container nav-content">
             <a href="index.html" class="logo">
-                <span>📘</span> MCAResourcesX
+                <svg class="brand-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>MCAResources<span>X</span></span>
             </a>
 
-            <button class="menu-toggle" id="menuToggle"
-                    aria-label="Toggle navigation">☰</button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
 
-            <div class="nav-links" id="navLinks">
+            <nav class="nav-links" id="navLinks">
                 <a href="index.html">Home</a>
                 <a href="resources.html">Resources</a>
                 <a href="syllabus.html">Syllabus</a>
@@ -274,10 +274,10 @@
                 <a href="coding.html">Coding</a>
                 <a href="projects.html">Projects</a>
                 <a href="placement.html">Placement</a>
-                <a href="login.html" class="nav-login">Login</a>
-            </div>
+                <a href="login.html" class="login-btn">Login</a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
     <!-- Hero -->
     <section class="papers-hero">
@@ -358,7 +358,7 @@
             <article class="paper-card" data-semester="1"
                      data-exam="Regular" data-year="2025"
                      data-title="Python Programming">
-                <div class="paper-icon">🐍</div>
+                <div class="paper-icon" style="font-size:15px;font-weight:700;color:#2563eb;">PY</div>
                 <h3>Python Programming</h3>
                 <p>Practice programming fundamentals, functions, collections, and file handling.</p>
                 <div class="paper-tags">
@@ -377,7 +377,7 @@
             <article class="paper-card" data-semester="1"
                      data-exam="Regular" data-year="2024"
                      data-title="Advanced Database Management">
-                <div class="paper-icon">🗄️</div>
+                <div class="paper-icon" style="font-size:15px;font-weight:700;color:#2563eb;">DB</div>
                 <h3>Advanced Database Management</h3>
                 <p>Practice ER diagrams, relational models, SQL queries, and database concepts.</p>
                 <div class="paper-tags">
@@ -396,7 +396,7 @@
             <article class="paper-card" data-semester="1"
                      data-exam="Mock Test" data-year="2026"
                      data-title="Software Engineering">
-                <div class="paper-icon">⚙️</div>
+                <div class="paper-icon" style="font-size:15px;font-weight:700;color:#2563eb;">SE</div>
                 <h3>Software Engineering</h3>
                 <p>Revise SDLC, software models, requirement analysis, and software testing.</p>
                 <div class="paper-tags">
@@ -415,7 +415,7 @@
             <article class="paper-card" data-semester="2"
                      data-exam="Regular" data-year="2025"
                      data-title="Java Programming">
-                <div class="paper-icon">☕</div>
+                <div class="paper-icon" style="font-size:15px;font-weight:700;color:#2563eb;">JV</div>
                 <h3>Java Programming</h3>
                 <p>Practice object-oriented concepts, inheritance, exception handling, and collections.</p>
                 <div class="paper-tags">
@@ -434,7 +434,7 @@
             <article class="paper-card" data-semester="2"
                      data-exam="Supplementary" data-year="2024"
                      data-title="Data Structures">
-                <div class="paper-icon">🧩</div>
+                <div class="paper-icon" style="font-size:15px;font-weight:700;color:#2563eb;">DS</div>
                 <h3>Data Structures</h3>
                 <p>Practice linked lists, stacks, queues, trees, searching, and sorting.</p>
                 <div class="paper-tags">
@@ -453,7 +453,7 @@
             <article class="paper-card" data-semester="3"
                      data-exam="Regular" data-year="2025"
                      data-title="Cloud Computing">
-                <div class="paper-icon">☁️</div>
+                <div class="paper-icon" style="font-size:15px;font-weight:700;color:#2563eb;">CC</div>
                 <h3>Cloud Computing</h3>
                 <p>Review cloud architecture, service models, deployment models, and virtualization.</p>
                 <div class="paper-tags">
@@ -472,7 +472,7 @@
             <article class="paper-card" data-semester="3"
                      data-exam="Mock Test" data-year="2026"
                      data-title="Data Mining">
-                <div class="paper-icon">📊</div>
+                <div class="paper-icon" style="font-size:15px;font-weight:700;color:#2563eb;">DM</div>
                 <h3>Data Mining</h3>
                 <p>Practice classification, clustering, preprocessing, and pattern discovery.</p>
                 <div class="paper-tags">
@@ -491,7 +491,7 @@
             <article class="paper-card" data-semester="4"
                      data-exam="Regular" data-year="2024"
                      data-title="Cyber Security">
-                <div class="paper-icon">🔐</div>
+                <div class="paper-icon" style="font-size:15px;font-weight:700;color:#2563eb;">CS</div>
                 <h3>Cyber Security</h3>
                 <p>Revise security principles, encryption, authentication, threats, and prevention.</p>
                 <div class="paper-tags">
@@ -515,7 +515,7 @@
         </div>
 
         <div class="upload-note">
-            <strong>📌 Note:</strong>
+            <strong>Note:</strong>
             These are demonstration listings for your project. Add actual
             question-paper PDF files and verify their university, subject,
             semester, and examination year before publishing them.
@@ -527,7 +527,7 @@
     <footer class="footer">
         <div class="footer-content">
             <div>
-                <h3>📘 MCAResourcesX</h3>
+                <h3 style="display:flex;align-items:center;gap:8px;"><svg class="brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> MCAResourcesX</h3>
                 <p>Your learning companion for MCA students.</p>
             </div>
 

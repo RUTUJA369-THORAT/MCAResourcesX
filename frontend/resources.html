@@ -49,76 +49,160 @@
         }
 
         .filter-panel {
-            padding: 22px;
+            padding: 20px;
             align-self: start;
+            position: sticky;
+            top: 82px;
         }
 
         .filter-panel h2 {
-            font-size: 19px;
-            margin-bottom: 20px;
+            font-size: 17px;
+            margin-bottom: 16px;
+            color: #0f172a;
         }
 
         .filter-group {
-            margin-bottom: 22px;
+            margin-bottom: 16px;
         }
 
         .filter-group label {
             display: block;
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
         }
 
         .filter-group select {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #dce7f2;
-            border-radius: 7px;
+            padding: 9px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
             background: white;
+            font-size: 13.5px;
+        }
+
+        .material-card[hidden],
+        .empty-state[hidden] {
+            display: none !important;
+        }
+
+        .filter-actions-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .apply-btn {
+            width: 100%;
+            padding: 9px;
+            border: none;
+            color: white;
+            background: #2563eb;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13.5px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .apply-btn:hover {
+            background: #1d4ed8;
         }
 
         .reset-btn {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #1677ee;
-            color: #1677ee;
+            padding: 9px;
+            border: 1px solid #cbd5e1;
+            color: #334155;
             background: white;
-            border-radius: 7px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13.5px;
             cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .reset-btn:hover {
+            background: #f8fafc;
         }
 
         .results-toolbar {
-            padding: 15px;
+            padding: 14px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
+        }
+
+        .results-toolbar h2 {
+            font-size: 18px;
+            color: #0f172a;
+            margin-bottom: 2px;
         }
 
         .results-toolbar p {
-            color: #6b7c93;
-            font-size: 14px;
+            color: #64748b;
+            font-size: 13px;
         }
 
         .results-toolbar input {
-            padding: 10px;
-            border: 1px solid #dce7f2;
-            border-radius: 7px;
-            width: 55%;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            width: 52%;
+            font-size: 13.5px;
+        }
+
+        .quick-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .chip-btn {
+            border: 1px solid #cbd5e1;
+            background: white;
+            color: #334155;
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .chip-btn:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .chip-btn.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: white;
         }
 
         .materials-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
+            gap: 16px;
         }
 
         .material-card {
-            padding: 20px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .material-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+            border-color: #93c5fd;
         }
 
         .material-top {
@@ -128,74 +212,98 @@
         }
 
         .file-icon {
-            width: 48px;
-            height: 48px;
+            width: 42px;
+            height: 42px;
             border-radius: 10px;
             display: grid;
             place-items: center;
-            font-weight: bold;
-            background: #e8f2ff;
-            color: #1677ee;
+            font-size: 13px;
+            font-weight: 700;
+            background: #eff6ff;
+            color: #2563eb;
         }
 
         .material-badge {
             font-size: 11px;
-            padding: 5px 9px;
-            background: #e1fbf2;
-            color: #087b57;
-            border-radius: 20px;
+            font-weight: 600;
+            padding: 4px 10px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 999px;
+        }
+
+        .material-badge.qp {
+            background: #e0e7ff;
+            color: #3730a3;
         }
 
         .material-card h3 {
-            font-size: 17px;
+            font-size: 16px;
+            color: #0f172a;
+            line-height: 1.35;
         }
 
         .material-card p {
-            color: #6b7c93;
-            font-size: 13px;
+            color: #64748b;
+            font-size: 12.5px;
         }
 
         .material-meta {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
         }
 
         .material-meta span {
             font-size: 11px;
-            padding: 5px 8px;
-            border-radius: 5px;
-            background: #f0f4f8;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #475569;
+            font-weight: 500;
         }
 
         .material-actions {
             display: flex;
             gap: 10px;
             margin-top: auto;
+            padding-top: 4px;
         }
 
         .material-actions a,
         .material-actions button {
             flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
             text-align: center;
             text-decoration: none;
-            padding: 10px 8px;
-            border-radius: 7px;
+            padding: 9px 10px;
+            border-radius: 8px;
             font-size: 13px;
-            font-weight: bold;
+            font-weight: 600;
             cursor: pointer;
         }
 
         .view-btn {
-            border: 1px solid #1677ee;
-            color: #1677ee;
+            border: 1px solid #2563eb;
+            color: #2563eb;
             background: white;
+        }
+
+        .view-btn:hover {
+            background: #eff6ff;
         }
 
         .download-btn {
             border: none;
             color: white;
-            background: #1677ee;
+            background: #2563eb;
+        }
+
+        .download-btn:hover {
+            background: #1d4ed8;
         }
 
         .empty-state {
@@ -231,26 +339,26 @@
 <body>
 
 <header class="navbar">
-    <div class="container nav-content">
-        <a href="index.html" class="logo">
-            🎓 MCAResources<span>X</span>
-        </a>
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <svg class="brand-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>MCAResources<span>X</span></span>
+            </a>
 
-        <button class="menu-toggle" id="menuToggle"
-                aria-label="Toggle navigation">☰</button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
 
-        <nav class="nav-links" id="navLinks">
-            <a href="index.html">Home</a>
-            <a class="active" href="resources.html">Resources</a>
-            <a href="syllabus.html">Syllabus</a>
-            <a href="papers.html">Question Papers</a>
-            <a href="coding.html">Coding</a>
-            <a href="projects.html">Projects</a>
-            <a href="placement.html">Placement</a>
-            <a href="login.html" class="login-btn">Login</a>
-        </nav>
-    </div>
-</header>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="resources.html" class="active">Resources</a>
+                <a href="syllabus.html">Syllabus</a>
+                <a href="papers.html">Question Papers</a>
+                <a href="coding.html">Coding</a>
+                <a href="projects.html">Projects</a>
+                <a href="placement.html">Placement</a>
+                <a href="login.html" class="login-btn">Login</a>
+            </nav>
+        </div>
+    </header>
 
 <main>
     <section class="page-hero">
@@ -306,9 +414,14 @@
                 </select>
             </div>
 
-            <button class="reset-btn" id="resetFilters">
-                Reset Filters
-            </button>
+            <div class="filter-actions-stack">
+                <button type="button" class="apply-btn" id="applyFilters">
+                    Apply Filters
+                </button>
+                <button type="button" class="reset-btn" id="resetFilters">
+                    Reset Filters
+                </button>
+            </div>
         </aside>
 
         <!-- Materials -->
@@ -320,8 +433,18 @@
                 </div>
 
                 <input type="search" id="resourceSearch"
-                       placeholder="Search by subject..."
+                       placeholder="Search by subject, pattern, or unit..."
                        aria-label="Search study materials">
+            </div>
+
+            <div class="quick-chips" id="quickChips" role="group" aria-label="Quick resource filters">
+                <button type="button" class="chip-btn active" data-chip="all">All Resources</button>
+                <button type="button" class="chip-btn" data-chip="type:notes">Study Notes</button>
+                <button type="button" class="chip-btn" data-chip="type:question paper">Question Papers</button>
+                <button type="button" class="chip-btn" data-chip="cat:programming">Python &amp; DSA</button>
+                <button type="button" class="chip-btn" data-chip="cat:database">ADBMS</button>
+                <button type="button" class="chip-btn" data-chip="cat:software">SEPM</button>
+                <button type="button" class="chip-btn" data-chip="cat:networking">Cloud &amp; Cyber</button>
             </div>
 
             <div class="materials-grid" id="materialsGrid">
@@ -533,7 +656,8 @@
     <div class="container footer-content">
         <div class="footer-brand">
             <a href="index.html" class="logo">
-                🎓 MCAResources<span>X</span>
+                <svg class="brand-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>MCAResources<span>X</span></span>
             </a>
             <p>Learn. Practice. Build Your Future.</p>
         </div>
@@ -609,6 +733,19 @@ document.addEventListener("DOMContentLoaded", async function () {
         return match ? match[1] : "";
     }
 
+    function formatMetaDescription(item) {
+        const raw = item.description || "";
+        const sizeMatch = raw.match(/PDF\s*\(([^)]+)\)/i);
+        const folderMatch = raw.match(/Folder:\s*([^•]+)/i);
+        return {
+            size: sizeMatch ? sizeMatch[1].trim() : "PDF",
+            folder: folderMatch ? folderMatch[1].trim() : "MCA Library",
+            summary: sizeMatch
+                ? `${item.category || "Study Material"} PDF ready to view or download.`
+                : raw || "Uploaded MCA study resource PDF."
+        };
+    }
+
     function createResourceCard(item) {
         const article = document.createElement("article");
         article.className = "material-card";
@@ -625,7 +762,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         icon.textContent = inferShortIcon(item);
 
         const badge = document.createElement("span");
-        badge.className = "material-badge";
+        const isQp = item.category === "Question Paper";
+        badge.className = "material-badge" + (isQp ? " qp" : "");
         badge.textContent = item.category || "Study Notes";
 
         top.append(icon, badge);
@@ -633,18 +771,19 @@ document.addEventListener("DOMContentLoaded", async function () {
         const heading = document.createElement("h3");
         heading.textContent = item.title;
 
+        const info = formatMetaDescription(item);
         const desc = document.createElement("p");
-        desc.textContent = item.description || "Uploaded MCA study resource PDF.";
+        desc.textContent = info.summary;
 
         const meta = document.createElement("div");
         meta.className = "material-meta";
         const semTag = document.createElement("span");
         semTag.textContent = item.semester || "All Semesters";
-        const catTag = document.createElement("span");
-        catTag.textContent = item.category || "Notes";
-        const fmtTag = document.createElement("span");
-        fmtTag.textContent = "PDF";
-        meta.append(semTag, catTag, fmtTag);
+        const sizeTag = document.createElement("span");
+        sizeTag.textContent = info.size;
+        const folderTag = document.createElement("span");
+        folderTag.textContent = info.folder;
+        meta.append(semTag, sizeTag, folderTag);
 
         const actions = document.createElement("div");
         actions.className = "material-actions";
@@ -654,12 +793,12 @@ document.addEventListener("DOMContentLoaded", async function () {
         viewLink.href = `${window.API_BASE_URL}${item.view_path}`;
         viewLink.target = "_blank";
         viewLink.rel = "noopener noreferrer";
-        viewLink.textContent = "View PDF";
+        viewLink.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> View PDF';
 
         const downloadLink = document.createElement("a");
         downloadLink.className = "download-btn";
         downloadLink.href = `${window.API_BASE_URL}${item.download_path}`;
-        downloadLink.textContent = "Download ↓";
+        downloadLink.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download';
 
         actions.append(viewLink, downloadLink);
         article.append(top, heading, desc, meta, actions);
@@ -672,10 +811,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         cards.forEach(function (card) {
             const title = (card.dataset.title || "").toLowerCase();
-            const description = card.querySelector("p").textContent.toLowerCase();
+            const fullText = card.textContent.toLowerCase();
 
             const matchesSearch =
-                title.includes(query) || description.includes(query);
+                !query || title.includes(query) || fullText.includes(query);
 
             const matchesSemester =
                 !semester.value || card.dataset.semester === semester.value;
@@ -700,9 +839,49 @@ document.addEventListener("DOMContentLoaded", async function () {
         noResults.hidden = visible !== 0;
     }
 
+    const chipButtons = Array.from(document.querySelectorAll("#quickChips .chip-btn"));
+
+    function syncActiveChip() {
+        chipButtons.forEach((btn) => {
+            const rule = btn.dataset.chip;
+            let active = false;
+            if (rule === "all") {
+                active = !type.value && !category.value;
+            } else if (rule.startsWith("type:")) {
+                active = type.value === rule.slice(5) && !category.value;
+            } else if (rule.startsWith("cat:")) {
+                active = category.value === rule.slice(4) && !type.value;
+            }
+            btn.classList.toggle("active", active);
+        });
+    }
+
+    chipButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+            const rule = btn.dataset.chip;
+            category.value = "";
+            type.value = "";
+            if (rule.startsWith("type:")) type.value = rule.slice(5);
+            if (rule.startsWith("cat:")) category.value = rule.slice(4);
+            syncActiveChip();
+            filterResources();
+        });
+    });
+
     [search, semester, category, type].forEach(function (element) {
-        element.addEventListener("input", filterResources);
-        element.addEventListener("change", filterResources);
+        element.addEventListener("input", function () {
+            syncActiveChip();
+            filterResources();
+        });
+        element.addEventListener("change", function () {
+            syncActiveChip();
+            filterResources();
+        });
+    });
+
+    document.getElementById("applyFilters").addEventListener("click", function () {
+        syncActiveChip();
+        filterResources();
     });
 
     document.getElementById("resetFilters").addEventListener("click", function () {
@@ -710,6 +889,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         semester.value = "";
         category.value = "";
         type.value = "";
+        syncActiveChip();
         filterResources();
     });
 
